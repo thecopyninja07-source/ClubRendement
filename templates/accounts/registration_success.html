@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Réussie - Club Rendement+</title>
+    <style>
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background-color: #000000;
+            color: #FFFFFF;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .success-container {
+            text-align: center;
+            max-width: 600px;
+            background-color: #111111;
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid #E30613;
+        }
+        
+        .checkmark {
+            color: #E30613;
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #E30613;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .next-steps {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .next-steps h3 {
+            color: #E30613;
+            margin-top: 0;
+        }
+        
+        .btn-home {
+            display: inline-block;
+            background-color: #E30613;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-home:hover {
+            background-color: #ff2a2a;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="checkmark">✅</div>
+        <h1>Bienvenue au Club Rendement+ !</h1>
+        
+        <p>
+            <strong>Félicitations {{ user.first_name }} !</strong><br>
+            Votre inscription a été enregistrée avec succès.
+        </p>
+        
+        <p>
+            Un conseiller du Club vous contactera dans les <strong>24 heures</strong><br>
+            pour planifier votre diagnostic personnalisé.
+        </p>
+        
+        <div class="next-steps">
+            <h3>📞 Prochaines étapes :</h3>
+            <ol>
+                <li>Notre équipe analyse votre profil</li>
+                <li>Appel de diagnostic (15 minutes)</li>
+                <li>Présentation des opportunités adaptées</li>
+                <li>Accompagnement personnalisé</li>
+            </ol>
+        </div>
+        
+        <a href="/" class="btn-home">Retour à l'accueil</a>
+    </div>
+</body>
+</html>

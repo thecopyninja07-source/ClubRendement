@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Club Rendement+{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    {% load static tailwind_tags %}
+    {% tailwind_css %}
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        /* Custom animations for Canal+ design */
+        .hover-underline {
+            position: relative;
+        }
+        
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #E30613;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-underline:hover::after {
+            transform: scaleX(1);
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Gradient animation */
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .gradient-animate {
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-cr-black text-cr-white font-sans min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-black/95 backdrop-blur-sm border-b border-cr-gray/30">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="/" class="text-2xl font-bold tracking-tight">
+                    <span class="text-cr-white">Club</span>
+                    <span class="text-cr-red">Rendement+</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="text-cr-white hover:text-cr-red transition-all hover-underline">Accueil</a>
+                    <a href="#approche" class="text-cr-white hover:text-cr-red transition-all hover-underline">Notre approche</a>
+                    <a href="#journal" class="text-cr-white hover:text-cr-red transition-all hover-underline">Journal</a>
+                    <a href="#communaute" class="text-cr-white hover:text-cr-red transition-all hover-underline">Communauté</a>
+                    <a href="/register" class="bg-cr-red text-cr-white px-6 py-2 rounded-lg hover:bg-red-700 transition-all font-semibold">
+                        Rejoindre le Club
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden text-cr-white text-2xl">
+                    ☰
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#accueil" class="text-cr-white hover:text-cr-red py-2">Accueil</a>
+                    <a href="#approche" class="text-cr-white hover:text-cr-red py-2">Notre approche</a>
+                    <a href="#journal" class="text-cr-white hover:text-cr-red py-2">Journal</a>
+                    <a href="#communaute" class="text-cr-white hover:text-cr-red py-2">Communauté</a>
+                    <a href="/register" class="bg-cr-red text-cr-white px-6 py-2 rounded-lg text-center mt-4">Rejoindre le Club</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}
+        <!-- Page content goes here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-cr-dark border-t border-cr-gray/30 mt-20">
+        <div class="container mx-auto px-4 py-12">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-4">
+                    <span class="text-cr-white">Club</span>
+                    <span class="text-cr-red">Rendement+</span>
+                </h3>
+                <p class="text-cr-gray mb-6 max-w-2xl mx-auto">
+                    Débloquez votre potentiel d'investisseur immobilier en Tunisie avec notre accompagnement expert.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-cr-gray mb-8">
+                    <a href="/mentions-legales" class="hover:text-cr-white transition-all">Mentions légales</a>
+                    <a href="/confidentialite" class="hover:text-cr-white transition-all">Confidentialité</a>
+                    <a href="/contact" class="hover:text-cr-white transition-all">Contact</a>
+                </div>
+                
+                <p class="text-xs text-cr-gray">
+                    © 2024 Club Rendement+. Tous droits réservés.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('animate-fade-in');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

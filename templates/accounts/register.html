@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription Investisseur - Club Rendement+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-cr-black via-cr-dark to-black py-12">
+    <div class="container mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                <span class="text-cr-white">Rejoignez </span>
+                <span class="text-cr-red">Club Rendement+</span>
+            </h1>
+            <p class="text-xl text-cr-gray max-w-2xl mx-auto">
+                Créez votre compte investisseur en moins de 5 minutes
+            </p>
+        </div>
+
+        <!-- Main Form Card -->
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-cr-dark/50 backdrop-blur-sm rounded-2xl border border-cr-gray/30 shadow-2xl overflow-hidden">
+                <!-- Form Header -->
+                <div class="bg-gradient-to-r from-cr-black to-cr-dark p-8 border-b border-cr-gray/30">
+                    <h2 class="text-2xl font-bold text-cr-white">Formulaire d'inscription</h2>
+                    <p class="text-cr-gray mt-2">Tous les champs marqués d'un * sont obligatoires</p>
+                </div>
+
+                <!-- Error Messages -->
+                {% if form.errors %}
+                <div class="m-6 p-6 bg-red-900/20 border border-red-500/30 rounded-lg">
+                    <h3 class="text-lg font-bold text-white mb-2">❌ Erreurs à corriger :</h3>
+                    <ul class="text-red-300 text-sm space-y-1">
+                        {% for field in form %}
+                            {% if field.errors %}
+                            <li><strong>{{ field.label }} :</strong> {{ field.errors|striptags }}</li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Form Content -->
+                <form method="post" enctype="multipart/form-data" class="p-8">
+                    {% csrf_token %}
+                    
+                    <!-- Custom CSS for Form -->
+                    <style>
+                        /* Form field styling */
+                        .form-input {
+                            width: 100%;
+                            background-color: white;
+                            border: 1px solid rgba(229, 231, 235, 0.3);
+                            border-radius: 0.75rem;
+                            padding: 1rem 1.25rem;
+                            color: black !important;
+                            font-size: 1rem;
+                            transition: all 0.3s ease;
+                        }
+                        
+                        .form-input:focus {
+                            outline: none;
+                            border-color: #E30613;
+                            box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.1);
+                        }
+                        
+                        .form-input::placeholder {
+                            color: #9CA3AF;
+                        }
+                        
+                        .form-select {
+                            appearance: none;
+                            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239CA3AF' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+                            background-position: right 1rem center;
+                            background-repeat: no-repeat;
+                            background-size: 1.5em 1.5em;
+                            padding-right: 3rem;
+                            cursor: pointer;
+                        }
+                        
+                        .form-textarea {
+                            min-height: 120px;
+                            resize: vertical;
+                        }
+                        
+                        .form-label {
+                            display: block;
+                            color: white;
+                            font-weight: 600;
+                            margin-bottom: 0.5rem;
+                            font-size: 1rem;
+                        }
+                        
+                        .required {
+                            color: #E30613;
+                            margin-left: 0.25rem;
+                        }
+                        
+                        .form-group {
+                            margin-bottom: 1.5rem;
+                        }
+                        
+                        .form-section {
+                            margin-bottom: 2.5rem;
+                            padding-bottom: 2rem;
+                            border-bottom: 1px solid rgba(229, 231, 235, 0.1);
+                        }
+                        
+                        .section-title {
+                            color: white;
+                            font-size: 1.25rem;
+                            font-weight: 700;
+                            margin-bottom: 1.5rem;
+                            padding-bottom: 0.75rem;
+                            border-bottom: 2px solid #E30613;
+                        }
+                    </style>
+
+                    <!-- Section 1: Personal Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">1. Informations personnelles</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" name="email" id="id_email" 
+                                       class="form-input"
+                                       placeholder="exemple@email.com"
+                                       required>
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label class="form-label">Téléphone <span class="required">*</span></label>
+                                <input type="tel" name="phone" id="id_phone" 
+                                       class="form-input"
+                                       placeholder="+216 12 345 678"
+                                       required>
+                            </div>
+                            
+                            <!-- First Name -->
+                            <div class="form-group">
+                                <label class="form-label">Prénom <span class="required">*</span></label>
+                                <input type="text" name="first_name" id="id_first_name" 
+                                       class="form-input"
+                                       placeholder="Votre prénom"
+                                       required>
+                            </div>
+                            
+                            <!-- Last Name -->
+                            <div class="form-group">
+                                <label class="form-label">Nom <span class="required">*</span></label>
+                                <input type="text" name="last_name" id="id_last_name" 
+                                       class="form-input"
+                                       placeholder="Votre nom"
+                                       required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Password -->
+                    <div class="form-section">
+                        <h3 class="section-title">2. Mot de passe</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="form-label">Mot de passe <span class="required">*</span></label>
+                                <input type="password" name="password1" id="id_password1" 
+                                       class="form-input tracking-wide"
+                                       placeholder="••••••••"
+                                       required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirmation <span class="required">*</span></label>
+                                <input type="password" name="password2" id="id_password2" 
+                                       class="form-input tracking-wide"
+                                       placeholder="••••••••"
+                                       required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Location -->
+                    <div class="form-section">
+                        <h3 class="section-title">3. Localisation</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="form-label">Pays de résidence <span class="required">*</span></label>
+                                <select name="country" id="id_country" class="form-input form-select" required>
+                                    <option value="TN">Tunisie</option>
+                                    <option value="FR">France</option>
+                                    <option value="DE">Allemagne</option>
+                                    <option value="QA">Qatar</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="OTHER">Autre pays</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Années à l'étranger</label>
+                                <input type="number" name="years_abroad" id="id_years_abroad" 
+                                       class="form-input"
+                                       placeholder="0"
+                                       min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Investment Preferences -->
+                    <div class="form-section">
+                        <h3 class="section-title">4. Préférences d'investissement</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="form-group">
+                                <label class="form-label">Type d'investissement <span class="required">*</span></label>
+                                <select name="investment_type" id="id_investment_type" class="form-input form-select" required>
+                                    <option value="rental_apartment">Appartement à louer</option>
+                                    <option value="residential_block">Petit immeuble ou bloc résidentiel</option>
+                                    <option value="tourist">Bien touristique / saisonnier</option>
+                                    <option value="mixed">Investissement mixte ou à étudier</option>
+                                </select>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="form-group">
+                                    <label class="form-label">Budget <span class="required">*</span></label>
+                                    <select name="budget" id="id_budget" class="form-input form-select" required>
+                                        <option value="<200k">&lt; 200 000 TND</option>
+                                        <option value="200k_300k">200 000 – 300 000 TND</option>
+                                        <option value="300k_500k">300 000 – 500 000 TND</option>
+                                        <option value=">500k">&gt; 500 000 TND</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Préférence de bien <span class="required">*</span></label>
+                                    <select name="property_preference" id="id_property_preference" class="form-input form-select" required>
+                                        <option value="new">Bien neuf (promoteur)</option>
+                                        <option value="old">Bien ancien / revente</option>
+                                        <option value="both">Ouvert aux deux selon l'opportunité</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Zone souhaitée <span class="required">*</span></label>
+                                <select name="zone" id="id_zone" class="form-input form-select" required>
+                                    <option value="grand_tunis">Grand Tunis (Lac, Marsa, Ennasr, Ariana…)</option>
+                                    <option value="cap_bon">Cap Bon (Nabeul, Hammamet…)</option>
+                                    <option value="sahel">Sahel (Sousse, Monastir…)</option>
+                                    <option value="other">Autre région / à discuter ensemble</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Notes supplémentaires</label>
+                                <textarea name="notes" id="id_notes" 
+                                          class="form-input form-textarea"
+                                          placeholder="Ex. Je vis à Paris, je viens souvent en été..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="mt-12 text-center">
+                        <button type="submit" 
+                                class="bg-cr-red text-white px-12 py-4 rounded-xl text-lg font-bold hover:bg-red-700 transition-all shadow-lg hover:shadow-xl">
+                            🚀 Créer mon compte
+                        </button>
+                        
+                        <p class="mt-6 text-cr-gray text-sm">
+                            En cliquant, vous acceptez nos conditions d'utilisation et notre politique de confidentialité.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Make sure all inputs have black text
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set all inputs to black text
+        document.querySelectorAll('input, select, textarea').forEach(input => {
+            input.style.color = 'black';
+            input.style.backgroundColor = 'white';
+        });
+        
+        // Handle form validation
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('input', function() {
+                this.style.borderColor = this.value ? '#10B981' : '#E30613';
+            });
+        });
+    });
+</script>
+{% endblock %}

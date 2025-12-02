@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Club Rendement+ - Débloque ton esprit. Bâtis ton patrimoine.{% endblock %}
+
+{% block content %}
+    <!-- Hero Section (Page 5-6 from your PDF) -->
+    <section id="accueil" class="relative overflow-hidden">
+        <!-- Background gradient -->
+        <div class="absolute inset-0 gradient-animate" style="background: linear-gradient(135deg, #000000 0%, #111111 50%, #E30613 150%); opacity: 0.3;"></div>
+        
+        <div class="container mx-auto px-4 py-20 md:py-32 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Main heading from PDF -->
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    <span class="block text-cr-white">Débloque ton esprit.</span>
+                    <span class="block text-cr-red mt-2">Bâtis ton patrimoine.</span>
+                </h1>
+                
+                <!-- Subtitle -->
+                <p class="text-xl md:text-2xl text-cr-gray mb-10 max-w-2xl mx-auto">
+                    Le premier club d'investisseurs immobiliers en Tunisie qui vous accompagne de A à Z.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/register" class="bg-cr-red text-cr-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-red-700 transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                        🚀 Rejoindre le Club
+                    </a>
+                    <a href="#approche" class="bg-transparent border-2 border-cr-red text-cr-red px-8 py-4 rounded-lg text-lg font-semibold hover:bg-cr-red hover:text-cr-white transition-all">
+                        Découvrir notre approche
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-8 border-t border-cr-gray/30">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-cr-red">150+</div>
+                        <div class="text-cr-gray mt-2">Investisseurs accompagnés</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-cr-red">85%</div>
+                        <div class="text-cr-gray mt-2">Taux de satisfaction</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-cr-red">24h</div>
+                        <div class="text-cr-gray mt-2">Réponse garantie</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-cr-red">100%</div>
+                        <div class="text-cr-gray mt-2">Accompagnement personnalisé</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section (Page 7 from your PDF) -->
+    <section id="probleme" class="py-20 bg-cr-dark">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    <span class="text-cr-white">Le premier mur </span>
+                    <span class="text-cr-red">n'est pas en béton</span>
+                </h2>
+                
+                <div class="text-cr-gray text-lg mb-12">
+                    <p class="mb-4">L'investissement immobilier en Tunisie est complexe : manque d'informations fiables, procédures opaques, absence d'accompagnement.</p>
+                    <p>Nous avons identifié <span class="text-cr-red font-semibold">5 obstacles majeurs</span> qui bloquent les investisseurs comme vous.</p>
+                </div>
+                
+                <!-- Problem Cards -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for problem in problems %}
+                    <div class="bg-cr-gray/20 p-6 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                        <div class="text-3xl mb-4">🚧</div>
+                        <h3 class="text-xl font-semibold mb-3">{{ problem.title }}</h3>
+                        <p class="text-cr-gray">{{ problem.description }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method Section (Page 8-9 from your PDF) -->
+    <section id="approche" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        <span class="text-cr-white">Trois étapes pour </span>
+                        <span class="text-cr-red">investir sans douter</span>
+                    </h2>
+                    <p class="text-xl text-cr-gray max-w-3xl mx-auto">
+                        Notre méthodologie éprouvée qui a déjà permis à 150+ investisseurs de réaliser leurs projets.
+                    </p>
+                </div>
+                
+                <!-- Steps -->
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-cr-red/30"></div>
+                    
+                    {% for step in steps %}
+                    <div class="relative mb-12 md:mb-20 {% if forloop.counter|divisibleby:2 %}md:text-left{% else %}md:text-right{% endif %}">
+                        <div class="md:w-1/2 {% if forloop.counter|divisibleby:2 %}md:ml-auto md:pl-12{% else %}md:pr-12{% endif %}">
+                            <div class="bg-cr-dark p-8 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-cr-red rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                        {{ forloop.counter }}
+                                    </div>
+                                    <h3 class="text-2xl font-semibold">{{ step.title }}</h3>
+                                </div>
+                                <p class="text-cr-gray">{{ step.description }}</p>
+                                <ul class="mt-4 space-y-2">
+                                    {% for item in step.items %}
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>{{ item }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal Preview (Page 10 from your PDF) -->
+    <section id="journal" class="py-20 bg-cr-dark">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        <span class="text-cr-white">Le Journal </span>
+                        <span class="text-cr-red">de l'Investisseur</span>
+                    </h2>
+                    <p class="text-xl text-cr-gray">
+                        Analyses, tendances et conseils d'experts pour vous guider dans vos investissements.
+                    </p>
+                </div>
+                
+                <!-- Articles Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {% for article in articles %}
+                    <article class="bg-cr-gray/10 rounded-xl overflow-hidden border border-cr-gray/20 hover:border-cr-red/50 transition-all group">
+                        <div class="h-48 bg-gradient-to-r from-cr-gray to-cr-dark"></div>
+                        <div class="p-6">
+                            <div class="text-sm text-cr-gray mb-2">{{ article.date }}</div>
+                            <h3 class="text-xl font-semibold mb-3 group-hover:text-cr-red transition-all">{{ article.title }}</h3>
+                            <p class="text-cr-gray mb-4">{{ article.excerpt }}</p>
+                            <a href="#" class="text-cr-red font-semibold hover:text-red-400 transition-all flex items-center">
+                                Lire l'article
+                                <span class="ml-2 group-hover:translate-x-2 transition-transform">→</span>
+                            </a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="/journal" class="inline-flex items-center text-cr-white hover:text-cr-red transition-all text-lg font-semibold">
+                        Voir tous les articles
+                        <span class="ml-2">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center bg-gradient-to-r from-cr-dark to-black p-12 rounded-2xl border border-cr-red/30">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    <span class="text-cr-white">Ton projet </span>
+                    <span class="text-cr-red">commence ici</span>
+                </h2>
+                
+                <p class="text-xl text-cr-gray mb-10 max-w-2xl mx-auto">
+                    Rejoignez le premier club d'investisseurs immobiliers en Tunisie. Notre équipe d'experts vous accompagne personnellement.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/register" class="bg-cr-red text-cr-white px-10 py-5 rounded-lg text-xl font-bold hover:bg-red-700 transition-all transform hover:-translate-y-1 shadow-2xl hover:shadow-2xl">
+                        🚀 Commencer mon parcours
+                    </a>
+                </div>
+                
+                <p class="text-cr-gray mt-8 text-sm">
+                    Diagnostic offert • Accompagnement 100% personnalisé • Sans engagement
+                </p>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add intersection observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-fade-up');
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    document.querySelectorAll('section > div').forEach((el) => {
+        observer.observe(el);
+    });
+</script>
+{% endblock %}
