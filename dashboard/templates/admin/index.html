@@ -189,11 +189,22 @@
 <div id="cr-notification-container"></div>
 
 <script>
+const adminTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+console.log('🌍 Timezone admin:', adminTimezone);
 // WebSocket pour admin
 const ws = new WebSocket('ws://' + window.location.host + '/ws/admin/dashboard/');
 
 ws.onopen = () => {
     console.log('✅ Dashboard WebSocket connecté');
+    console.log('🌍 Envoi du timezone au serveur:', adminTimezone);
+    
+    // ============ ÉTAPE 2: ENVOYER TIMEZONE ============
+    ws.send(JSON.stringify({
+        type: 'set_timezone',
+        timezone: adminTimezone
+    }));
+    // ====================================================
+    
     updateStatus('🟢 Connecté au dashboard temps réel');
 };
 
