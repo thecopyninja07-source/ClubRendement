@@ -87,7 +87,7 @@ class InvestorProfile(models.Model):
     PROPERTY_PREFERENCE = [
         ('new', 'Bien neuf (promoteur)'),
         ('old', 'Bien ancien / revente'),
-        ('both', 'Ouvert aux deux selon l’opportunité'),
+        ('both', 'Ouvert aux deux selon l opportunité'),
     ]
     
     property_preference = models.CharField(
@@ -148,23 +148,24 @@ class InvestorProfile(models.Model):
         verbose_name="Priorité"
     )
 
-    # ===== RENDEZ-VOUS FIELDS =====
-    appointment_datetime = models.DateTimeField(
-        null=True,
+    # ===== RENDEZ-VOUS CALENDLY =====
+    calendly_link = models.URLField(
+        max_length=500,
         blank=True,
-        verbose_name="Date et heure du RDV",
-        help_text="Date et heure du rendez-vous planifié"
+        verbose_name="Lien Calendly",
+        help_text="Lien de rendez-vous généré sur Calendly"
     )
     
-    appointment_duration = models.IntegerField(
-        default=45,  # 🔥 CHANGED TO 45 MINUTES
-        verbose_name="Durée du RDV (minutes)",
-        help_text="Durée en minutes (30, 45, 60)"
+    calendly_event_id = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name="ID Événement Calendly",
+        help_text="ID unique de l'événement Calendly (automatique)"
     )
     
     APPOINTMENT_STATUS = [
         ('not_scheduled', '📅 Non planifié'),
-        ('scheduled', '📝 RDV planifié'),
+        ('scheduled', '📝 RDV planifié via Calendly'),
         ('confirmed', '✅ Confirmé'),
         ('completed', '🎯 Terminé'),
         ('cancelled', '❌ Annulé'),
@@ -184,10 +185,10 @@ class InvestorProfile(models.Model):
         help_text="Notes spécifiques au rendez-vous"
     )
     
-    appointment_confirmed_at = models.DateTimeField(
+    appointment_scheduled_at = models.DateTimeField(
         null=True,
         blank=True,
-        verbose_name="RDV confirmé le"
+        verbose_name="RDV planifié le"
     )
     
     appointment_completed_at = models.DateTimeField(
@@ -207,90 +208,36 @@ class InvestorProfile(models.Model):
         """Get user's full name"""
         return self.user.get_full_name()
     
-    # ===== APPOINTMENT METHODS =====
-    
-    def get_appointment_end_time(self):
-        """Calcule l'heure de fin du RDV"""
-        if self.appointment_datetime:
-            return self.appointment_datetime + timedelta(minutes=self.appointment_duration)
-        return None
-    
-    def has_appointment_conflict(self, other_investor):
-        """
-        Vérifie si ce RDV entre en conflit avec un autre investisseur
-        (45 minutes de pause nécessaire)
-        """
-        if not self.appointment_datetime or not other_investor.appointment_datetime:
-            return False
-        
-        # Fenêtre interdite: 45min avant + durée RDV + 45min après
-        buffer = 45
-        my_start = self.appointment_datetime - timedelta(minutes=buffer)
-        my_end = self.get_appointment_end_time() + timedelta(minutes=buffer)
-        
-        other_start = other_investor.appointment_datetime
-        other_end = other_investor.get_appointment_end_time()
-        
-        # Vérifie le chevauchement
-        return (my_start <= other_end and my_end >= other_start)
-    
-    def get_appointments_today(self):
-        """Retourne tous les RDV prévus aujourd'hui"""
-        today = timezone.now().date()
-        
-        return InvestorProfile.objects.filter(
-            appointment_datetime__date=today,
-            appointment_status__in=['scheduled', 'confirmed']
-        ).exclude(id=self.id)
-    
     def is_appointment_upcoming(self):
-        """Vérifie si le RDV est à venir"""
-        if not self.appointment_datetime:
-            return False
-        
-        now = timezone.now()
-        is_future = self.appointment_datetime > now
-        is_active = self.appointment_status in ['scheduled', 'confirmed']
-        
-        return is_future and is_active
+        """Vérifie si un RDV Calendly est prévu"""
+        return self.appointment_status in ['scheduled', 'confirmed']
     
-    def appointment_time_display(self):
-        """Affiche la date/heure du RDV de façon lisible"""
-        if not self.appointment_datetime:
-            return "Aucun RDV planifié"
-        
-        days_fr = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
-        months_fr = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin',
-                    'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
-        
-        dt = self.appointment_datetime
-        day_name = days_fr[dt.weekday()]
-        return f"{day_name} {dt.day} {months_fr[dt.month-1]} à {dt.strftime('%H:%M')}"
-    
-    def save(self, *args, **kwargs):
+    def generate_calendly_link(self):
         """
-        Override save method to:
-        1. Auto-confirm appointments when datetime is set
-        2. Auto-complete appointments 45 minutes after end time
+        Génère un lien Calendly unique pour cet investisseur
+        À appeler depuis l'admin ou un script
         """
-        # AUTO-CONFIRM: When appointment datetime is set
-        if self.appointment_datetime and self.appointment_status == 'scheduled':
-            self.appointment_status = 'confirmed'
-            if not self.appointment_confirmed_at:
-                self.appointment_confirmed_at = timezone.now()
+        # Format: https://calendly.com/ton-entreprise/30min?name=John+Doe&email=john@email.com
+        import urllib.parse
         
-        # AUTO-COMPLETE: 45 minutes after appointment end time
-        if self.appointment_datetime and self.appointment_status in ['scheduled', 'confirmed']:
-            appointment_end = self.get_appointment_end_time()
-            if appointment_end:
-                # Add 45 minutes buffer
-                completion_time = appointment_end + timedelta(minutes=45)
-                if timezone.now() >= completion_time:
-                    self.appointment_status = 'completed'
-                    if not self.appointment_completed_at:
-                        self.appointment_completed_at = timezone.now()
+        base_url = "https://calendly.com/ton-entreprise/30min"
+        params = {
+            'name': self.user.get_full_name(),
+            'email': self.user.email,
+            'a1': f"Investisseur ID: {self.id}",
+            'a2': f"Budget: {self.get_budget_display()}",
+        }
         
-        super().save(*args, **kwargs)
+        query_string = urllib.parse.urlencode(params)
+        link = f"{base_url}?{query_string}"
+        
+        # Sauvegarde le lien
+        self.calendly_link = link
+        self.appointment_status = 'scheduled'
+        self.appointment_scheduled_at = timezone.now()
+        self.save()
+        
+        return link
     
     class Meta:
         verbose_name = "Profil Investisseur"

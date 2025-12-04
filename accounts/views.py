@@ -1,42 +1,91 @@
-from django.shortcuts import render, redirect
+# accounts/views.py - VERSION CORRIGÉE (avec Calendly)
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib import messages
-from .forms import InvestorRegistrationForm
+from django.http import JsonResponse
+from django.contrib.auth.decorators import user_passes_test
 from django.views.decorators.csrf import csrf_exempt
-@csrf_exempt 
+from django.utils import timezone
+import urllib.parse
+from .forms import InvestorRegistrationForm
+from .models import InvestorProfile
 
+# ===== USER REGISTRATION =====
+
+@csrf_exempt
 def register_investor(request):
+    """Inscription qui redirige vers Calendly"""
     if request.method == 'POST':
         form = InvestorRegistrationForm(request.POST, request.FILES)
         if form.is_valid():
+            # Sauvegarde l'utilisateur (crée aussi InvestorProfile)
             user = form.save()
             
-            # Auto-login the user (optional)
-            # login(request, user)
+            # Récupère le profil créé par le formulaire
+            investor_profile = InvestorProfile.objects.get(user=user)
             
-            # Success message
-            messages.success(
-                request, 
-                "✅ Inscription réussie! Votre profil a été créé. "
-                "Un conseiller vous contactera sous 24h."
-            )
-            
-            # Redirect to success page or home
-            return redirect('registration_success')
+            # ✅ REDIRECTION VERS CALENDLY
+            return redirect('calendly_scheduling', investor_id=investor_profile.id)
     else:
         form = InvestorRegistrationForm()
     
     return render(request, 'accounts/register.html', {'form': form})
 
+
+def calendly_scheduling(request, investor_id):
+    """Page Calendly après inscription"""
+    investor = get_object_or_404(InvestorProfile, id=investor_id)
+    user = investor.user
+    
+    # Nom complet
+    full_name = f"{user.first_name} {user.last_name}".strip()
+    if not full_name:
+        full_name = user.email.split('@')[0]
+    
+    # ⚠️ REMPLACE CE LIEN PAR TON LIEN CALENDLY
+    calendly_base_url = "https://calendly.com/clubrendement/diagnostic-30min"
+    
+    # Paramètres pour Calendly
+    params = {
+        'name': full_name,
+        'email': user.email,
+        'a1': f"Investisseur ID: {investor.id}",
+        'a2': f"Budget: {investor.get_budget_display()}",
+        'a3': f"Type: {investor.get_investment_type_display()}",
+        'a4': f"Zone: {investor.get_zone_display()}",
+        'a5': f"Pays: {investor.get_country_display()}",
+        'a6': f"Téléphone: {investor.phone}"
+    }
+    
+    # Création de l'URL
+    query_string = urllib.parse.urlencode(params)
+    calendly_url = f"{calendly_base_url}?{query_string}"
+    
+    # Sauvegarde dans la BD
+    investor.calendly_link = calendly_url
+    investor.appointment_status = 'scheduled'
+    investor.appointment_scheduled_at = timezone.now()
+    investor.save()
+    
+    context = {
+        'investor': investor,
+        'user': user,
+        'full_name': full_name,
+        'calendly_url': calendly_url,
+    }
+    
+    return render(request, 'accounts/calendly_scheduling.html', context)
+
+
 def registration_success(request):
+    """Page de confirmation (après Calendly)"""
     return render(request, 'accounts/registration_success.html')
 
 
-
-# accounts/views.py - À LA FIN DU FICHIER
+# ===== HOMEPAGE =====
 
 def home_view(request):
-    """Vue pour la page d'accueil (landing page)"""
+    """Page d'accueil"""
     context = {
         'problems': [
             {
@@ -108,3 +157,101 @@ def home_view(request):
         ]
     }
     return render(request, 'home.html', context)
+
+
+# ===== ADMIN CALENDLY =====
+
+@user_passes_test(lambda u: u.is_authenticated and u.is_staff)
+def generate_calendly_link(request, investor_id):
+    """
+    Generate Calendly link for an investor
+    URL: /accounts/generate-calendly/<investor_id>/
+    """
+    try:
+        investor = InvestorProfile.objects.get(id=investor_id)
+        
+        # ⚠️ REMPLACE PAR TON LIEN CALENDLY RÉEL
+        base_url = "https://calendly.com/ton-entreprise/30min"
+        
+        # Préparer les données pour Calendly
+        full_name = investor.user.get_full_name() or investor.user.email.split('@')[0]
+        
+        # Paramètres pour Calendly
+        params = {
+            'name': full_name,
+            'email': investor.user.email,
+            'a1': f"Investisseur ID: {investor.id}",
+            'a2': f"Budget: {investor.get_budget_display()}",
+            'a3': f"Type d'investissement: {investor.get_investment_type_display()}",
+            'a4': f"Zone: {investor.get_zone_display()}",
+            'a5': f"Pays: {investor.get_country_display()}",
+        }
+        
+        # Créer l'URL Calendly
+        query_string = urllib.parse.urlencode(params)
+        link = f"{base_url}?{query_string}"
+        
+        # Mettre à jour le profil investisseur
+        investor.calendly_link = link
+        investor.appointment_status = 'scheduled'
+        investor.appointment_scheduled_at = timezone.now()
+        investor.save()
+        
+        # Réponse JSON pour l'admin
+        return JsonResponse({
+            'success': True,
+            'link': link,
+            'investor_name': full_name,
+            'investor_email': investor.user.email,
+            'message': f'Lien Calendly généré pour {full_name}'
+        })
+        
+    except InvestorProfile.DoesNotExist:
+        return JsonResponse({
+            'success': False,
+            'error': 'Investisseur non trouvé'
+        }, status=404)
+        
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'error': f'Erreur: {str(e)}'
+        }, status=500)
+
+
+@user_passes_test(lambda u: u.is_authenticated and u.is_staff)
+def get_investor_calendly_info(request, investor_id):
+    """
+    Get Calendly info for an investor
+    URL: /accounts/calendly-info/<investor_id>/
+    """
+    try:
+        investor = InvestorProfile.objects.get(id=investor_id)
+        
+        data = {
+            'has_calendly': bool(investor.calendly_link),
+            'calendly_link': investor.calendly_link or '',
+            'event_id': investor.calendly_event_id or '',
+            'appointment_status': investor.appointment_status,
+            'appointment_status_display': investor.get_appointment_status_display(),
+            'scheduled_at': investor.appointment_scheduled_at.isoformat() if investor.appointment_scheduled_at else None,
+            'investor_info': {
+                'id': investor.id,
+                'name': investor.user.get_full_name(),
+                'email': investor.user.email,
+                'phone': investor.phone,
+                'budget': investor.get_budget_display(),
+                'country': investor.get_country_display(),
+            }
+        }
+        
+        return JsonResponse({
+            'success': True,
+            'data': data
+        })
+        
+    except InvestorProfile.DoesNotExist:
+        return JsonResponse({
+            'success': False,
+            'error': 'Investisseur non trouvé'
+        }, status=404)

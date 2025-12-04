@@ -13,9 +13,7 @@ ALLOWED_HOSTS = []
 
 # ========== APPLICATIONS ==========
 INSTALLED_APPS = [
-    
     'channels',           # WebSocket support
-    # Django core
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -23,18 +21,20 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_browser_reload',
+    
     # Our apps
     'dashboard',
     'accounts',
-    #third party
-    'corsheaders',        # CORS for WebSocket
+
+    # Third-party
+    'corsheaders',
     'tailwind',
     'theme',
 ]
 
 # ========== MIDDLEWARE ==========
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',     # CORS first
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -52,9 +52,9 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [
-            BASE_DIR / 'templates',          # Public FIRST
-            BASE_DIR / 'dashboard/templates', # Admin SECOND
-            BASE_DIR / 'theme/templates',    # Tailwind LAST
+            BASE_DIR / 'templates',
+            BASE_DIR / 'dashboard/templates',
+            BASE_DIR / 'theme/templates',
         ],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -83,16 +83,22 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# ========== INTERNATIONALIZATION ==========
+# ========== INTERNATIONALIZATION (FIXED) ==========
 LANGUAGE_CODE = 'en-us'
+
+# Keep DB in UTC  
 TIME_ZONE = 'UTC'
+
 USE_I18N = True
-USE_TZ = True
+USE_L10N = True    # <-- REQUIRED for local timezone display
+USE_TZ = True       # <-- Converts UTC → local time in admin
 
 # ========== STATIC & MEDIA FILES ==========
 STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'theme' / 'static',
-                    BASE_DIR / 'static',]  # Tailwind static files included
+STATICFILES_DIRS = [
+    BASE_DIR / 'theme' / 'static',
+    BASE_DIR / 'static',
+]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_FINDERS = [
@@ -111,17 +117,15 @@ TAILWIND_APP_NAME = 'theme'
 INTERNAL_IPS = ["127.0.0.1"]
 NPM_BIN_PATH = r"C:\Program Files\nodejs\npm.cmd"
 
-# ========== DJANGO CHANNELS CONFIGURATION ==========
-# WebSocket support
+# ========== DJANGO CHANNELS CONFIG ==========
 ASGI_APPLICATION = 'config.asgi.application'
 
-# Simple in-memory channel layer (no Redis needed)
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels.layers.InMemoryChannelLayer"
     }
 }
 
-# CORS for WebSocket development
+# ========== CORS ==========
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True

@@ -3,162 +3,31 @@
 {% block extrastyle %}
 {{ block.super }}
 <style>
-    /* Design Canal+ pour le dashboard admin */
-    .cr-admin-widget {
-        background: #111111;
-        border: 2px solid #E30613;
-        border-radius: 12px;
-        padding: 25px;
-        margin: 30px 0;
-        box-shadow: 0 8px 32px rgba(227, 6, 19, 0.15);
-    }
-    
-    .cr-admin-widget h2 {
-        color: #FFFFFF;
-        border-bottom: 3px solid #E30613;
-        padding-bottom: 15px;
-        margin-bottom: 25px;
-        font-size: 22px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-    
-    .cr-investors-table {
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
-        background: #000000;
-        border-radius: 8px;
-        overflow: hidden;
-        border: 1px solid #333333;
-    }
-    
-    .cr-investors-table th {
-        background: #E30613;
-        color: #FFFFFF;
-        padding: 16px 20px;
-        text-align: left;
-        font-weight: 600;
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        border: none;
-    }
-    
-    .cr-investors-table td {
-        padding: 16px 20px;
-        border-bottom: 1px solid #333333;
-        color: #FFFFFF;
-        font-size: 14px;
-    }
-    
-    .cr-investors-table tr:hover {
-        background: rgba(227, 6, 19, 0.1);
-    }
-    
-    .cr-status-badge {
-        display: inline-block;
-        padding: 6px 14px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.3px;
-    }
-    
-    .profil_recu { background: rgba(227, 6, 19, 0.2); color: #E30613; }
-    .a_contacter { background: rgba(255, 193, 7, 0.2); color: #FFC107; }
-    .rdv_planifie { background: rgba(76, 175, 80, 0.2); color: #4CAF50; }
-    
-    .cr-view-link {
-        background: #E30613;
-        color: #FFFFFF;
-        padding: 8px 16px;
-        border-radius: 6px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 13px;
-        transition: all 0.3s ease;
-        display: inline-block;
-        border: 2px solid #E30613;
-    }
-    
-    .cr-view-link:hover {
-        background: transparent;
-        color: #E30613;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3);
-    }
-    
-    /* Notification toast */
-    .cr-notification-toast {
-        position: fixed;
-        top: 30px;
-        right: 30px;
-        background: #E30613;
-        color: #FFFFFF;
-        padding: 20px 25px;
-        border-radius: 12px;
-        box-shadow: 0 10px 40px rgba(227, 6, 19, 0.25);
-        z-index: 9999;
-        max-width: 400px;
-        animation: crSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        border-left: 5px solid #FFFFFF;
-    }
-    
-    @keyframes crSlideIn {
-        from { 
-            transform: translateX(100%) translateY(-20px); 
-            opacity: 0; 
-        }
-        to { 
-            transform: translateX(0) translateY(0); 
-            opacity: 1; 
-        }
-    }
-    
-    .cr-notification-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-    }
-    
-    .cr-notification-header strong {
-        font-size: 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    
-    .cr-notification-close {
-        background: rgba(255, 255, 255, 0.2);
-        border: none;
-        color: #FFFFFF;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        cursor: pointer;
-        font-size: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.3s ease;
-    }
-    
-    .cr-notification-close:hover {
-        background: rgba(255, 255, 255, 0.3);
-    }
+/* Your existing CSS plus status badge colors */
+.cr-status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.profil_recu { background: rgba(227, 6, 19, 0.2); color: #E30613; }
+.a_contacter { background: rgba(255, 193, 7, 0.2); color: #FFC107; }
+.rdv_planifie { background: rgba(76, 175, 80, 0.2); color: #4CAF50; }
+.diagnostic_realise { background: rgba(0,123,255,0.2); color: #007BFF; }
+.proposition_envoyee { background: rgba(153,50,204,0.2); color: #9932CC; }
+.negociation { background: rgba(255,140,0,0.2); color: #FF8C00; }
+.concretise { background: rgba(0,128,0,0.2); color: #008000; }
+.perdu { background: rgba(128,128,128,0.2); color: #808080; }
 </style>
 {% endblock %}
 
 {% block content %}
-<!-- Widget Dashboard Canal+ -->
 <div class="cr-admin-widget">
     <h2>📊 Dashboard Club Rendement+</h2>
-    
     <table class="cr-investors-table">
         <thead>
             <tr>
@@ -182,205 +51,54 @@
     </table>
 </div>
 
-<!-- Contenu original de l'admin -->
-{{ block.super }}
-
-<!-- Container pour notifications -->
 <div id="cr-notification-container"></div>
 
 <script>
 const adminTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-console.log('🌍 Timezone admin:', adminTimezone);
-// WebSocket pour admin
 const ws = new WebSocket('ws://' + window.location.host + '/ws/admin/dashboard/');
 
 ws.onopen = () => {
-    console.log('✅ Dashboard WebSocket connecté');
-    console.log('🌍 Envoi du timezone au serveur:', adminTimezone);
-    
-    // ============ ÉTAPE 2: ENVOYER TIMEZONE ============
-    ws.send(JSON.stringify({
-        type: 'set_timezone',
-        timezone: adminTimezone
-    }));
-    // ====================================================
-    
-    updateStatus('🟢 Connecté au dashboard temps réel');
+    ws.send(JSON.stringify({ type: 'set_timezone', timezone: adminTimezone }));
 };
 
 ws.onmessage = (event) => {
     const data = JSON.parse(event.data);
-    
     if (data.type === 'initial_data') {
-        console.log('📊 Données initiales:', data.stats.total_investors + ' investisseurs');
         updateInvestorsTable(data.recent_investors);
-        updateStatus(`🟢 ${data.stats.total_investors} investisseurs connectés`);
     }
-    
     if (data.type === 'new_investor_notification') {
-        console.log('🎯 Nouvel investisseur:', data.investor.name);
-        showNotification(data);
         addInvestorToTable(data.investor);
-        updateStatus(`🆕 ${data.investor.name} vient de s'inscrire`);
     }
 };
 
-ws.onerror = (error) => {
-    console.error('❌ Erreur WebSocket:', error);
-    updateStatus('🔴 Erreur de connexion au dashboard');
-};
-
-ws.onclose = (event) => {
-    console.log('🔌 WebSocket fermé:', event.code, event.reason);
-    updateStatus('🔴 Déconnecté du dashboard');
-};
-
-// Mettre à jour le tableau
 function updateInvestorsTable(investors) {
     const tbody = document.getElementById('cr-investors-tbody');
-    if (!tbody) return;
-    
-    if (investors.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="5" style="text-align: center; padding: 40px; color: #888;">
-                    Aucun investisseur inscrit pour le moment
-                </td>
-            </tr>
-        `;
-        return;
-    }
-    
     let html = '';
     investors.forEach(investor => {
         html += `
-            <tr>
-                <td>
-                    <div style="font-weight: 600; color: #FFFFFF;">${investor.name}</div>
-                    <div style="font-size: 12px; color: #888;">${investor.email}</div>
-                    <div style="font-size: 11px; color: #666; margin-top: 4px;">Budget: ${investor.budget}</div>
-                </td>
-                <td style="font-weight: 500;">${investor.country || '-'}</td>
-                <td>
-                    <span class="cr-status-badge ${investor.status_raw}">
-                        ${investor.status}
-                    </span>
-                </td>
-                <td style="color: #AAA; font-size: 13px;">${investor.created_at}</td>
-                <td>
-                    <a href="${investor.profile_url}" class="cr-view-link" target="_blank">
-                        Voir profil →
-                    </a>
-                </td>
-            </tr>
-        `;
+        <tr>
+            <td>${investor.name}<br><small>${investor.email}</small><br><small>Budget: ${investor.budget}</small></td>
+            <td>${investor.country || '-'}</td>
+            <td><span class="cr-status-badge ${investor.status_raw}">${investor.status}</span></td>
+            <td>${investor.created_at}</td>
+            <td><a href="${investor.profile_url}" class="cr-view-link" target="_blank">Voir profil →</a></td>
+        </tr>`;
     });
-    
     tbody.innerHTML = html;
 }
 
-// Ajouter un investisseur au tableau
 function addInvestorToTable(investor) {
     const tbody = document.getElementById('cr-investors-tbody');
-    if (!tbody) return;
-    
     const tr = document.createElement('tr');
-    tr.style.animation = 'fadeIn 0.5s ease-out';
     tr.innerHTML = `
-        <td>
-            <div style="font-weight: 600; color: #FFFFFF;">${investor.name}</div>
-            <div style="font-size: 12px; color: #888;">${investor.email}</div>
-            <div style="font-size: 11px; color: #666; margin-top: 4px;">Budget: ${investor.budget}</div>
-        </td>
-        <td style="font-weight: 500;">${investor.country || '-'}</td>
-        <td>
-            <span class="cr-status-badge ${investor.status_raw}">
-                ${investor.status}
-            </span>
-        </td>
-        <td style="color: #AAA; font-size: 13px;">${investor.timestamp || investor.created_at}</td>
-        <td>
-            <a href="${investor.profile_url}" class="cr-view-link" target="_blank">
-                Voir profil →
-            </a>
-        </td>
+        <td>${investor.name}<br><small>${investor.email}</small><br><small>Budget: ${investor.budget}</small></td>
+        <td>${investor.country || '-'}</td>
+        <td><span class="cr-status-badge ${investor.status_raw}">${investor.status}</span></td>
+        <td>${investor.timestamp || investor.created_at}</td>
+        <td><a href="${investor.profile_url}" class="cr-view-link" target="_blank">Voir profil →</a></td>
     `;
-    
-    // Ajouter en haut
     tbody.insertBefore(tr, tbody.firstChild);
-    
-    // Garder maximum 10 lignes
-    while (tbody.children.length > 10) {
-        tbody.removeChild(tbody.lastChild);
-    }
+    while (tbody.children.length > 10) tbody.removeChild(tbody.lastChild);
 }
-
-// Afficher notification
-function showNotification(data) {
-    const container = document.getElementById('cr-notification-container');
-    if (!container) return;
-    
-    const notification = document.createElement('div');
-    notification.className = 'cr-notification-toast';
-    notification.innerHTML = `
-        <div class="cr-notification-header">
-            <strong>🎯 Nouvel Investisseur!</strong>
-            <button class="cr-notification-close" onclick="this.parentElement.parentElement.remove()">
-                ×
-            </button>
-        </div>
-        <div>
-            <div style="font-weight: 600; font-size: 15px; margin-bottom: 8px;">${data.investor.name}</div>
-            <div style="font-size: 13px; color: rgba(255,255,255,0.9); margin-bottom: 4px;">
-                ${data.investor.country} • ${data.investor.status}
-            </div>
-            <div style="font-size: 12px; color: rgba(255,255,255,0.7);">
-                ${data.investor.timestamp || data.investor.created_at}
-            </div>
-        </div>
-        <div style="margin-top: 15px;">
-            <a href="${data.investor.profile_url}" style="color: white; font-weight: 600; text-decoration: none; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 6px; display: inline-block; font-size: 13px;" target="_blank">
-                Voir le profil →
-            </a>
-        </div>
-    `;
-    
-    container.appendChild(notification);
-    
-    // Auto-supprimer après 10 secondes
-    setTimeout(() => {
-        if (notification.parentNode) {
-            notification.style.animation = 'crSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) reverse';
-            setTimeout(() => {
-                if (notification.parentNode) {
-                    notification.remove();
-                }
-            }, 400);
-        }
-    }, 10000);
-}
-
-// Mettre à jour le statut
-function updateStatus(message) {
-    const statusElement = document.querySelector('.cr-admin-widget h2');
-    if (statusElement) {
-        const originalText = statusElement.textContent.replace(/^[^📊]*📊/, '📊');
-        statusElement.innerHTML = `<span style="font-size: 12px; background: #333; padding: 4px 8px; border-radius: 4px; margin-left: 10px; font-weight: 400;">${message}</span>${originalText}`;
-    }
-}
-
-// Animation spinner
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(-10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-`;
-document.head.appendChild(style);
 </script>
 {% endblock %}

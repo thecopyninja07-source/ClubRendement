@@ -1,32 +1,36 @@
 """
 URL configuration for config project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
 from django.urls import path, include
-from accounts.views import register_investor, registration_success, home_view
+from accounts.views import (
+    register_investor, 
+    registration_success, 
+    home_view, 
+    generate_calendly_link,
+    calendly_scheduling  # ✅ On a retiré calendly_webhook
+)
 from django.conf import settings
 from django.conf.urls.static import static
 
 
 urlpatterns = [
+    # Admin
     path('admin/', admin.site.urls),
+    
+    # User registration flow
     path('register/', register_investor, name='register_investor'),
+    path('register/calendly/<int:investor_id>/', calendly_scheduling, name='calendly_scheduling'),
     path('register/success/', registration_success, name='registration_success'),
-    path("__reload__/", include("django_browser_reload.urls")),
+    
+    # Home
     path('', home_view, name='home'),
+    
+    # API
+    path('accounts/generate-calendly/<int:investor_id>/', generate_calendly_link, name='generate_calendly'),
+    
+    # Dev tools
+    path("__reload__/", include("django_browser_reload.urls")),
 ]
 
 if settings.DEBUG:
