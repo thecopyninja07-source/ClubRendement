@@ -1,0 +1,290 @@
+/* static/css/dist/admin_custom.css */
+
+/* ========== CANAL+ ADMIN CALENDAR ========== */
+/* Style pour le champ datetime */
+.datetimepicker {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #E30613 !important;
+    padding: 12px 15px !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+    font-size: 16px !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: all 0.3s ease !important;
+}
+
+.datetimepicker:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.3) !important;
+}
+
+.datetimepicker::placeholder {
+    color: #888888 !important;
+}
+
+/* ========== FLATPICKR CALENDAR (CANAL+ THEME) ========== */
+.flatpickr-calendar {
+    background: #0A0A0A !important;
+    border: 2px solid #E30613 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+.flatpickr-months {
+    background: #000000 !important;
+    border-bottom: 1px solid #E30613 !important;
+}
+
+.flatpickr-current-month {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+.flatpickr-weekdays {
+    background: #111111 !important;
+}
+
+.flatpickr-weekday {
+    color: #E30613 !important;
+    font-weight: 600 !important;
+}
+
+/* Jours normaux */
+.flatpickr-day {
+    color: #FFFFFF !important;
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+}
+
+.flatpickr-day:hover {
+    background: #222222 !important;
+    border-color: #E30613 !important;
+}
+
+/* Jour sélectionné */
+.flatpickr-day.selected {
+    background: #E30613 !important;
+    color: #FFFFFF !important;
+    border-color: #E30613 !important;
+    font-weight: bold !important;
+}
+
+/* Jour actuel */
+.flatpickr-day.today {
+    border: 2px solid #E30613 !important;
+    background: transparent !important;
+}
+
+.flatpickr-day.today:hover {
+    background: #222222 !important;
+}
+
+/* Jours d'un autre mois */
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: #444444 !important;
+}
+
+/* ========== TIME PICKER ========== */
+.flatpickr-time {
+    background: #111111 !important;
+    border-top: 1px solid #E30613 !important;
+}
+
+.flatpickr-time input {
+    color: #FFFFFF !important;
+    background: transparent !important;
+}
+
+.flatpickr-time .flatpickr-am-pm,
+.flatpickr-time .numInputWrapper {
+    color: #FFFFFF !important;
+}
+
+.flatpickr-time .flatpickr-am-pm:hover,
+.flatpickr-time .arrowUp:hover,
+.flatpickr-time .arrowDown:hover {
+    background: #222222 !important;
+    color: #E30613 !important;
+}
+
+/* ========== QUICK HOUR PICKER ========== */
+.hour-quick-picker {
+    margin: 15px 0 !important;
+    padding: 15px !important;
+    background: #111111 !important;
+    border-radius: 8px !important;
+    border: 1px solid #333333 !important;
+}
+
+.hour-quick-picker strong {
+    color: #E30613 !important;
+    display: block !important;
+    margin-bottom: 10px !important;
+    font-size: 14px !important;
+}
+
+.hour-btn {
+    background: #222222 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #444444 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    margin: 3px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.hour-btn:hover {
+    background: #E30613 !important;
+    border-color: #E30613 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(227, 6, 19, 0.3) !important;
+}
+
+/* ========== MINI CALENDAR SLOTS ========== */
+.mini-calendar {
+    margin-top: 20px !important;
+    padding: 20px !important;
+    background: #111111 !important;
+    border-radius: 10px !important;
+    border: 1px solid #333333 !important;
+}
+
+.mini-calendar h4 {
+    color: #E30613 !important;
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    font-size: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+#calendar-slots {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 10px !important;
+}
+
+.slot-btn {
+    padding: 12px 8px !important;
+    text-align: center !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+}
+
+.slot-btn.available {
+    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%) !important;
+    color: #FFFFFF !important;
+}
+
+.slot-btn.available:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 6px 12px rgba(46, 125, 50, 0.4) !important;
+}
+
+.slot-btn.busy {
+    background: linear-gradient(135deg, #424242 0%, #212121 100%) !important;
+    color: #888888 !important;
+    cursor: not-allowed !important;
+    opacity: 0.7 !important;
+}
+
+/* ========== DURATION PICKER ========== */
+.duration-picker {
+    margin: 15px 0 !important;
+    padding: 15px !important;
+    background: #111111 !important;
+    border-radius: 8px !important;
+    border: 1px solid #333333 !important;
+}
+
+.duration-picker label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-right: 20px !important;
+    cursor: pointer !important;
+    color: #FFFFFF !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+}
+
+.duration-picker label:hover {
+    background: #222222 !important;
+}
+
+.duration-picker input[type="radio"] {
+    accent-color: #E30613 !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* ========== ADMIN SPECIFIC OVERRIDES ========== */
+/* Pour s'assurer que ça s'applique dans l'admin Django */
+#content {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.field-appointment_datetime {
+    position: relative !important;
+}
+
+.field-appointment_datetime .help {
+    color: #888888 !important;
+    font-size: 12px !important;
+    margin-top: 5px !important;
+    display: block !important;
+}
+
+/* Notification de conflit */
+.conflict-warning {
+    background: linear-gradient(135deg, #B71C1C 0%, #7F0000 100%) !important;
+    color: white !important;
+    padding: 12px 15px !important;
+    border-radius: 8px !important;
+    margin: 10px 0 !important;
+    border-left: 4px solid #FF9800 !important;
+    font-weight: 500 !important;
+}
+
+.conflict-warning::before {
+    content: "⚠️ " !important;
+    margin-right: 8px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #calendar-slots {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    .hour-btn {
+        padding: 10px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* Animation pour nouveaux RDV */
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 0 0 rgba(227, 6, 19, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(227, 6, 19, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(227, 6, 19, 0); }
+}
+
+.new-appointment {
+    animation: pulse-glow 2s infinite !important;
+}
