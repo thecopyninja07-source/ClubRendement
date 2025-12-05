@@ -1,0 +1,157 @@
+/* CANAL+ Dark Mode with Red Accent */
+
+.cr-card{
+  background:#0b0b0b;
+  color:#fff;
+  max-width:900px;
+  margin:25px auto;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+  font-family:Inter, system-ui, sans-serif;
+}
+
+.cr-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.cr-avatar{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:#222;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid rgba(255,255,255,0.06);
+}
+
+.cr-avatar-letter{
+  font-size:18px;
+  font-weight:700;
+  color:#fff;
+}
+
+.cr-username{
+  font-size:17px;
+  font-weight:700;
+}
+
+.cr-input-title{
+  width:100%;
+  background:transparent;
+  color:#fff;
+  font-size:20px;
+  font-weight:600;
+  border:none;
+  outline:none;
+  margin-bottom:10px;
+}
+
+.cr-textarea{
+  width:100%;
+  background:#070707;
+  border:1px solid rgba(255,255,255,0.04);
+  border-radius:8px;
+  padding:12px;
+  color:#ddd;
+  resize:none;
+  min-height:120px;
+}
+
+/* Media previews */
+.cr-preview{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.cr-thumb{
+  background:#0d0d0d;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.03);
+  padding:6px;
+}
+
+.cr-thumb-img{
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.cr-file-placeholder{
+  padding:8px;
+  color:#ccc;
+}
+
+/* Meta selector */
+.cr-meta{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+
+.cr-select{
+  background:#0d0d0d;
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.07);
+  padding:8px 10px;
+  border-radius:8px;
+}
+
+/* Upload button */
+.cr-upload-btn{
+  background:#111;
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:8px;
+  padding:8px 12px;
+  cursor:pointer;
+}
+
+.cr-upload-btn input{
+  display:none;
+}
+
+/* Footer buttons */
+.cr-footer{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:18px;
+}
+
+.cr-publish{
+  background:#d60b0b;
+  color:#fff;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow:0 6px 20px rgba(214,11,11,0.25);
+}
+
+.cr-publish:disabled{
+  background:#4b2323;
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+.cr-cancel{
+  color:#aaa;
+  text-decoration:none;
+  padding:6px 10px;
+}
+
+.hidden{
+  display:none;
+}

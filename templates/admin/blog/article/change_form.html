@@ -1,0 +1,383 @@
+{% extends "admin/change_form.html" %}
+
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    /* ==================== FACEBOOK-STYLE CANAL+ POST CREATOR ==================== */
+    .facebook-style-panel {
+        background: #0d0d0d !important;
+        border: 2px solid #E30613 !important;
+        border-radius: 12px !important;
+        padding: 25px !important;
+        box-shadow: 0 8px 32px rgba(227, 6, 19, 0.25) !important;
+        margin-top: 25px !important;
+        max-width: 600px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Main title */
+    .facebook-style-panel h1 {
+        color: white !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        padding-bottom: 15px !important;
+        margin-bottom: 20px !important;
+        border-bottom: 1px solid #333 !important;
+    }
+
+    /* User info section */
+    .post-user-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #333;
+    }
+
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: #E30613;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        margin-right: 15px;
+    }
+
+    .user-details h3 {
+        color: white !important;
+        margin: 0 0 5px 0 !important;
+        font-size: 16px !important;
+    }
+
+    .user-details .audience {
+        color: #E30613 !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+    }
+
+    /* Post textarea - using Django's actual field */
+    .post-content {
+        margin-bottom: 20px;
+    }
+
+    .post-content textarea,
+    .post-content input[type="text"] {
+        width: 100% !important;
+        background: transparent !important;
+        border: none !important;
+        color: white !important;
+        font-size: 18px !important;
+        padding: 15px 0 !important;
+        resize: none !important;
+        min-height: 120px !important;
+        font-family: inherit !important;
+    }
+
+    .post-content textarea::placeholder,
+    .post-content input::placeholder {
+        color: #888 !important;
+        font-size: 18px !important;
+    }
+
+    .post-content textarea:focus,
+    .post-content input:focus {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Upload buttons */
+    .upload-options {
+        border-top: 1px solid #333;
+        border-bottom: 1px solid #333;
+        padding: 15px 0;
+        margin: 15px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .upload-options span {
+        color: #E30613 !important;
+        font-weight: 600 !important;
+        font-size: 14px !important;
+    }
+
+    .upload-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .upload-btn {
+        background: #222 !important;
+        border: 1px solid #333 !important;
+        color: #E30613 !important;
+        padding: 8px 15px !important;
+        border-radius: 6px !important;
+        cursor: pointer !important;
+        font-size: 14px !important;
+        transition: all 0.2s ease !important;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .upload-btn:hover {
+        background: #E30613 !important;
+        color: white !important;
+        transform: translateY(-2px) !important;
+    }
+
+    .upload-btn input[type="file"] {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    /* Preview area for uploaded files */
+    .upload-preview {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .preview-item {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid #E30613;
+    }
+
+    .preview-item img,
+    .preview-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .remove-preview {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: #E30613;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Publish button */
+    .submit-row {
+        text-align: right !important;
+        margin-top: 20px !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+    }
+
+    .submit-row input[type="submit"] {
+        background: #E30613 !important;
+        border: 2px solid #E30613 !important;
+        color: white !important;
+        font-weight: bold !important;
+        padding: 12px 30px !important;
+        border-radius: 6px !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        transition: all 0.25s ease !important;
+        width: auto !important;
+        display: inline-block !important;
+        margin-left: 0 !important;
+    }
+
+    .submit-row input[type="submit"]:hover {
+        background: black !important;
+        color: #E30613 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3) !important;
+    }
+
+    /* Hide Django breadcrumbs */
+    div.breadcrumbs {
+        display: none;
+    }
+
+    /* Make panel centered */
+    #content {
+        max-width: 900px !important;
+        margin: auto !important;
+    }
+
+    /* Hide all original Django form fields except submit button */
+    .facebook-style-panel > *:not(.post-user-info):not(.post-content):not(.upload-options):not(.upload-preview):not(.submit-row) {
+        display: none !important;
+    }
+
+    /* Show only our custom UI */
+    .facebook-style-panel .form-row,
+    .facebook-style-panel fieldset {
+        display: none !important;
+    }
+
+    /* Only show the submit button from Django */
+    .submit-row {
+        display: block !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="facebook-style-panel">
+    <h1>Créer une publication</h1>
+    
+    <!-- User Info -->
+    <div class="post-user-info">
+        <div class="user-avatar">
+            {{ user.username|slice:":1"|upper }}
+        </div>
+        <div class="user-details">
+            <h3>{{ user.get_full_name|default:user.username }}</h3>
+            <span class="audience">🔒 Ami(e)s</span>
+        </div>
+    </div>
+
+    <!-- Post Content - This is the actual Django form field -->
+    <div class="post-content">
+        {% for field in adminform.form %}
+            {% if field.name == 'content' or field.name == 'title' or field.name == 'text' or field.name == 'body' %}
+                {% if field.field.widget.input_type == 'textarea' or field.field.widget.input_type == None %}
+                    <textarea name="{{ field.name }}" 
+                              id="id_{{ field.name }}"
+                              placeholder="Quoi de neuf, {{ user.get_short_name|default:user.username }} ?"
+                              rows="4">{{ field.value|default:'' }}</textarea>
+                {% else %}
+                    <input type="{{ field.field.widget.input_type }}" 
+                           name="{{ field.name }}" 
+                           id="id_{{ field.name }}"
+                           placeholder="Quoi de neuf, {{ user.get_short_name|default:user.username }} ?"
+                           value="{{ field.value|default:'' }}">
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Upload Options -->
+    <div class="upload-options">
+        <span>Ajouter à votre publication</span>
+        <div class="upload-buttons">
+            <label class="upload-btn">
+                📷 Photo
+                <input type="file" name="photo" accept="image/*" multiple>
+            </label>
+            <label class="upload-btn">
+                🎬 Vidéo
+                <input type="file" name="video" accept="video/*" multiple>
+            </label>
+            <label class="upload-btn">
+                😀 Émotion
+                <input type="file" name="emotion" accept="image/*">
+            </label>
+        </div>
+    </div>
+
+    <!-- Preview Area -->
+    <div class="upload-preview" id="previewContainer"></div>
+
+    <!-- Django Submit Button (styled as "Publier") -->
+    <div class="submit-row">
+        <input type="submit" value="Publier" name="_save">
+    </div>
+
+    <!-- Hidden Django Form (still functional) -->
+    <div style="display: none;">
+        {{ block.super }}
+    </div>
+</div>
+{% endblock %}
+
+{% block extrajs %}
+{{ block.super }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const previewContainer = document.getElementById('previewContainer');
+    const fileInputs = document.querySelectorAll('input[type="file"]');
+    
+    // Handle file upload previews
+    fileInputs.forEach(input => {
+        input.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            
+            files.forEach(file => {
+                if (!file.type.match('image.*') && !file.type.match('video.*')) {
+                    return;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const previewItem = document.createElement('div');
+                    previewItem.className = 'preview-item';
+                    
+                    if (file.type.match('image.*')) {
+                        previewItem.innerHTML = `
+                            <img src="${e.target.result}" alt="${file.name}">
+                            <button type="button" class="remove-preview" onclick="this.parentElement.remove()">×</button>
+                        `;
+                    } else if (file.type.match('video.*')) {
+                        previewItem.innerHTML = `
+                            <video controls style="width:100%;height:100%;object-fit:cover;">
+                                <source src="${e.target.result}" type="${file.type}">
+                            </video>
+                            <button type="button" class="remove-preview" onclick="this.parentElement.remove()">×</button>
+                        `;
+                    }
+                    
+                    previewContainer.appendChild(previewItem);
+                };
+                
+                reader.readAsDataURL(file);
+            });
+        });
+    });
+
+    // Set placeholder text for the content field
+    const contentField = document.querySelector('.post-content textarea, .post-content input[type="text"]');
+    if (contentField) {
+        const userName = "{{ user.get_short_name|default:user.username }}";
+        contentField.setAttribute('placeholder', `Quoi de neuf, ${userName} ?`);
+    }
+
+    // Make sure the form submits all data
+    const form = document.querySelector('form');
+    if (form) {
+        // Form will submit normally with Django's handling
+        console.log('Form ready to save to database');
+    }
+});
+
+// Handle file removal
+function removeFilePreview(button) {
+    button.parentElement.remove();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block head %}
+  <title>{% block title %}Le Journal — Club Rendement+{% endblock %}</title>
+  {% block meta %}
+    <meta name="description" content="{% block description %}Articles et analyses pour investisseurs{% endblock %}">
+  {% endblock %}
+{% endblock %}
+
+{% block content %}
+  <main class="container">
+    <header class="journal-hero">
+      <h1>{% block page_title %}Le Journal de l'Investisseur{% endblock %}</h1>
+    </header>
+
+    <section class="journal-body">
+      {% block journal_body %}{% endblock %}
+    </section>
+  </main>
+{% endblock %}

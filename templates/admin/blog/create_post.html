@@ -1,0 +1,117 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Créer un article — Club Rendement+{% endblock %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'admin/blog_create.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="cr-card">
+
+  <!-- Header -->
+  <div class="cr-header">
+      <div class="cr-avatar">
+          <span class="cr-avatar-letter">{{ request.user.username|first|upper }}</span>
+      </div>
+      <div class="cr-username">{{ request.user.username }}</div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" id="createPostForm">
+      {% csrf_token %}
+
+      <!-- Title -->
+      <input name="title" id="id_title" placeholder="Titre de l’article" class="cr-input-title">
+
+      <!-- Content -->
+      <textarea id="id_content" name="content" placeholder="Quoi de neuf ?" class="cr-textarea"
+        rows="3" oninput="autoExpand(this)"></textarea>
+
+      <!-- Media preview -->
+      <div id="previewContainer" class="cr-preview hidden"></div>
+
+      <!-- Meta -->
+      <div class="cr-meta">
+
+          <select name="status" id="id_status" class="cr-select">
+              <option value="published">Publié</option>
+              <option value="draft">Brouillon</option>
+              <option value="archived">Archivé</option>
+          </select>
+
+          <select name="category" id="id_category" class="cr-select">
+              <option value="">— Catégorie —</option>
+              {% for c in categories %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+              {% endfor %}
+          </select>
+
+          <label class="cr-upload-btn">
+              📷 Ajouter des médias
+              <input type="file" name="media" id="id_media" multiple
+                accept="image/*,video/*,application/pdf" onchange="previewFiles(event)">
+          </label>
+      </div>
+
+      <!-- Footer -->
+      <div class="cr-footer">
+          <button type="submit" id="publishBtn" class="cr-publish" disabled>Publier</button>
+          <a href="{% url 'admin:blog_article_changelist' %}" class="cr-cancel">Annuler</a>
+      </div>
+  </form>
+</div>
+
+<!-- Scripts -->
+<script>
+function autoExpand(el){
+  el.style.height = "auto";
+  el.style.height = (el.scrollHeight) + "px";
+  togglePublish();
+}
+
+function togglePublish(){
+  const title = id_title.value.trim();
+  const content = id_content.value.trim();
+  const files = id_media.files;
+  publishBtn.disabled = !(title || content || (files && files.length));
+}
+
+function previewFiles(e){
+  const files = e.target.files;
+  const container = document.getElementById("previewContainer");
+  container.innerHTML = "";
+
+  if (!files.length){
+    container.classList.add("hidden");
+    return togglePublish();
+  }
+
+  container.classList.remove("hidden");
+
+  [...files].forEach(file => {
+    const wrap = document.createElement("div");
+    wrap.className = "cr-thumb";
+
+    if (file.type.startsWith("image/")){
+        const img = document.createElement("img");
+        img.className = "cr-thumb-img";
+        img.src = URL.createObjectURL(file);
+        wrap.appendChild(img);
+    } else {
+        const ph = document.createElement("div");
+        ph.className = "cr-file-placeholder";
+        ph.textContent = file.name;
+        wrap.appendChild(ph);
+    }
+    container.appendChild(wrap);
+  });
+
+  togglePublish();
+}
+
+id_title.addEventListener("input", togglePublish);
+id_media.addEventListener("change", togglePublish);
+</script>
+
+{% endblock %}

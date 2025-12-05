@@ -1,0 +1,31 @@
+{% extends "blog/base_blog.html" %}
+{% block page_title %}{{ article.title }} — Club Rendement+{% endblock %}
+{% block journal_body %}
+  <article class="article-detail">
+    <header>
+      <h1>{{ article.title }}</h1>
+      <p class="meta">Par {{ article.author }} — {{ article.published_at }}</p>
+      {% if article.cover %}
+        <img src="{{ article.cover.url }}" alt="{{ article.title }}">
+      {% endif %}
+    </header>
+
+    <div class="content">
+      {{ article.content|safe }}
+    </div>
+
+    {% if article.media.exists %}
+      <section class="gallery">
+        {% for m in article.media.all %}
+          <div class="media-item">
+            <a href="{{ m.file.url }}">{{ m.caption|default:"Fichier" }}</a>
+          </div>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    <footer>
+      <a href="{% url 'blog:journal_list' %}">← Retour au Journal</a>
+    </footer>
+  </article>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "blog/base_blog.html" %}
+{% block page_title %}Journal — Club Rendement+{% endblock %}
+{% block journal_body %}
+  <div class="filters">
+    <form method="get" class="flex gap-2">
+      <input type="search" name="q" placeholder="Rechercher..." value="{{ request.GET.q }}">
+      <select name="category">
+        <option value="">Toutes les catégories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if request.GET.category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Filtrer</button>
+    </form>
+  </div>
+
+  <div class="grid">
+    {% for article in articles %}
+      <article class="card">
+        {% if article.cover %}
+          <a href="{{ article.get_absolute_url }}"><img src="{{ article.cover.url }}" alt="{{ article.title }}"></a>
+        {% endif %}
+        <h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
+        <p>{{ article.excerpt }}</p>
+        <a href="{{ article.get_absolute_url }}">Lire</a>
+      </article>
+    {% empty %}
+      <p>Aucun article trouvé.</p>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <nav class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ page_obj.previous_page_number }}">Précédent</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ page_obj.next_page_number }}">Suivant</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

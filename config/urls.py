@@ -22,7 +22,7 @@ urlpatterns = [
     path('register/', register_investor, name='register_investor'),
     path('register/calendly/<int:investor_id>/', calendly_scheduling, name='calendly_scheduling'),
     path('register/success/', registration_success, name='registration_success'),
-    
+    path("journal/", include("blog.urls", namespace="blog")),
     # Home
     path('', home_view, name='home'),
     

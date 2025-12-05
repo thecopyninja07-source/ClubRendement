@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     # Our apps
     'dashboard',
     'accounts',
+    'blog',
 
     # Third-party
     'corsheaders',
