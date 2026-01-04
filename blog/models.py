@@ -32,7 +32,7 @@ class Article(models.Model):
     title = models.CharField(max_length=250)
     slug = models.SlugField(max_length=260, unique=True, blank=True)
     excerpt = models.CharField(max_length=300, blank=True)
-    content = models.TextField()  # consider JSON/WYSIWYG later
+    content = models.TextField()
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True, related_name="articles")
     author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="articles")
     cover = models.ImageField(upload_to="media/covers/%Y/%m/", null=True, blank=True)
@@ -43,7 +43,7 @@ class Article(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     published_at = models.DateTimeField(null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
-    # extra: ordering
+    
     class Meta:
         ordering = ["-published_at", "-created_at"]
 
@@ -66,9 +66,6 @@ class Article(models.Model):
 
 
 class ArticleMedia(models.Model):
-    """
-    Generic media table to support galleries & documents (very simple).
-    """
     article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="media")
     file = models.FileField(upload_to="media/article_media/%Y/%m/")
     caption = models.CharField(max_length=250, blank=True)
@@ -80,3 +77,36 @@ class ArticleMedia(models.Model):
 
     def __str__(self):
         return f"Media for {self.article.title} ({self.pk})"
+
+
+class GlossaryEntry(models.Model):
+    """Model for investment glossary terms as specified in the documentation."""
+    title = models.CharField(max_length=200, verbose_name="Terme")
+    slug = models.SlugField(max_length=220, unique=True, blank=True)
+    excerpt = models.CharField(max_length=300, verbose_name="Définition courte")
+    content = models.TextField(verbose_name="Explication détaillée", blank=True)
+    order = models.PositiveIntegerField(default=0, verbose_name="Ordre d'affichage")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        ordering = ['order', 'title']
+        verbose_name = "Terme du lexique"
+        verbose_name_plural = "Termes du lexique"
+    
+    def __str__(self):
+        return self.title
+    
+    def get_absolute_url(self):
+        return reverse('blog:glossary_list') + f'#{self.slug}'
+    
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(self.title)[:200]
+            slug = base
+            i = 1
+            while GlossaryEntry.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base}-{i}"
+                i += 1
+            self.slug = slug
+        super().save(*args, **kwargs)

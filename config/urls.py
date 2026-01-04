@@ -31,6 +31,8 @@ urlpatterns = [
     
     # Dev tools
     path("__reload__/", include("django_browser_reload.urls")),
+    
+    
 ]
 
 if settings.DEBUG:

@@ -4,114 +4,326 @@
 {% block title %}Créer un article — Club Rendement+{% endblock %}
 
 {% block extrastyle %}
-<link rel="stylesheet" href="{% static 'admin/blog_create.css' %}">
+{{ block.super }}
+<style>
+.cr-card {
+    background: #000;
+    border: 2px solid #E30613;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 800px;
+    margin: 40px auto;
+    box-shadow: 0 0 25px rgba(227, 6, 19, 0.2);
+}
+
+.cr-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.cr-avatar {
+    width: 50px;
+    height: 50px;
+    background: #E30613;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+}
+
+.cr-avatar-letter {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.cr-username {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cr-input-title {
+    width: 100%;
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.cr-input-title::placeholder {
+    color: #777;
+}
+
+.cr-textarea {
+    width: 100%;
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    padding: 5px;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    min-height: 200px;
+    resize: vertical;
+}
+
+.cr-textarea::placeholder {
+    color: #777;
+}
+
+.cr-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.cr-select {
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    
+    border-radius: 6px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.cr-upload-btn {
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-block;
+    flex: 1;
+    text-align: center;
+}
+
+.cr-upload-btn input {
+    display: none;
+}
+
+.cr-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #111;
+    border-radius: 8px;
+}
+
+.cr-thumb {
+    width: 100px;
+    height: 100px;
+    background: #222;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cr-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cr-file-placeholder {
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+    padding: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+.cr-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.cr-publish {
+    background: #E30613;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1;
+}
+
+.cr-publish:hover:not(:disabled) {
+    background: #b50510;
+}
+
+.cr-publish:disabled {
+    background: #333;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.cr-cancel {
+    background: transparent;
+    color: white;
+    border: 1px solid #333;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    text-decoration: none;
+    text-align: center;
+    flex: 1;
+}
+
+.cr-cancel:hover {
+    background: #333;
+}
+</style>
 {% endblock %}
 
 {% block content %}
 <div class="cr-card">
+    <!-- Display messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div style="background: rgba(227, 6, 19, 0.1); border: 1px solid #E30613; border-radius: 6px; padding: 10px; margin-bottom: 20px; color: white;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
-  <!-- Header -->
-  <div class="cr-header">
-      <div class="cr-avatar">
-          <span class="cr-avatar-letter">{{ request.user.username|first|upper }}</span>
-      </div>
-      <div class="cr-username">{{ request.user.username }}</div>
-  </div>
+    <!-- Header -->
+    <div class="cr-header">
+        <div class="cr-avatar">
+            <span class="cr-avatar-letter">{{ request.user.username|first|upper }}</span>
+        </div>
+        <div class="cr-username">{{ request.user.username }}</div>
+    </div>
 
-  <form method="post" enctype="multipart/form-data" id="createPostForm">
-      {% csrf_token %}
+    <form method="post" enctype="multipart/form-data" id="createPostForm" action="{% url 'admin:blog-create-post' %}">
+        {% csrf_token %}
 
-      <!-- Title -->
-      <input name="title" id="id_title" placeholder="Titre de l’article" class="cr-input-title">
+        <!-- Title -->
+        <input name="title" id="id_title" placeholder="Titre de l'article" class="cr-input-title" required>
 
-      <!-- Content -->
-      <textarea id="id_content" name="content" placeholder="Quoi de neuf ?" class="cr-textarea"
-        rows="3" oninput="autoExpand(this)"></textarea>
+        <!-- Content -->
+        <textarea id="id_content" name="content" placeholder="Contenu de l'article..." class="cr-textarea" rows="5" required></textarea>
 
-      <!-- Media preview -->
-      <div id="previewContainer" class="cr-preview hidden"></div>
+        <!-- Category -->
+        <div class="cr-meta">
+            <select name="category" id="id_category" class="cr-select">
+                <option value="">— Catégorie —</option>
+                {% for c in categories %}
+                <option value="{{ c.id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
 
-      <!-- Meta -->
-      <div class="cr-meta">
+            <!-- Status -->
+            <select name="status" id="id_status" class="cr-select">
+                <option value="draft">Brouillon</option>
+                <option value="published">Publié</option>
+            </select>
 
-          <select name="status" id="id_status" class="cr-select">
-              <option value="published">Publié</option>
-              <option value="draft">Brouillon</option>
-              <option value="archived">Archivé</option>
-          </select>
+            <!-- Emotion -->
+            <select name="emotion" class="cr-select">
+                <option value="">— Émotion —</option>
+                <option value="🔥">🔥 Motivation</option>
+                <option value="😎">😎 Confiance</option>
+                <option value="⚡">⚡ Boost</option>
+            </select>
+        </div>
 
-          <select name="category" id="id_category" class="cr-select">
-              <option value="">— Catégorie —</option>
-              {% for c in categories %}
-              <option value="{{ c.id }}">{{ c.name }}</option>
-              {% endfor %}
-          </select>
+        <!-- Cover Image -->
+        <label class="cr-label" style="display: block; margin-bottom: 10px;">📷 Image de couverture</label>
+        <input type="file" name="cover" id="id_cover" accept="image/*" class="cr-upload" style="width: 100%;">
 
-          <label class="cr-upload-btn">
-              📷 Ajouter des médias
-              <input type="file" name="media" id="id_media" multiple
-                accept="image/*,video/*,application/pdf" onchange="previewFiles(event)">
-          </label>
-      </div>
+        <!-- Additional Media -->
+        <label class="cr-label" style="display: block; margin: 20px 0 10px;">📎 Ajouter des médias (photos/vidéos)</label>
+        <input type="file" name="media_files" id="id_media" multiple accept="image/*,video/*" class="cr-upload" style="width: 100%;">
 
-      <!-- Footer -->
-      <div class="cr-footer">
-          <button type="submit" id="publishBtn" class="cr-publish" disabled>Publier</button>
-          <a href="{% url 'admin:blog_article_changelist' %}" class="cr-cancel">Annuler</a>
-      </div>
-  </form>
+        <!-- Media preview -->
+        <div id="previewContainer" class="cr-preview hidden"></div>
+
+        <!-- Footer -->
+        <div class="cr-footer">
+            <button type="submit" id="publishBtn" class="cr-publish" disabled>Publier l'article</button>
+            <a href="{% url 'admin:blog_article_changelist' %}" class="cr-cancel">Annuler</a>
+        </div>
+    </form>
 </div>
 
 <!-- Scripts -->
 <script>
 function autoExpand(el){
-  el.style.height = "auto";
-  el.style.height = (el.scrollHeight) + "px";
-  togglePublish();
+    el.style.height = "auto";
+    el.style.height = (el.scrollHeight) + "px";
+    togglePublish();
 }
 
 function togglePublish(){
-  const title = id_title.value.trim();
-  const content = id_content.value.trim();
-  const files = id_media.files;
-  publishBtn.disabled = !(title || content || (files && files.length));
+    const title = document.getElementById('id_title').value.trim();
+    const content = document.getElementById('id_content').value.trim();
+    const publishBtn = document.getElementById('publishBtn');
+    publishBtn.disabled = !(title && content);
 }
 
 function previewFiles(e){
-  const files = e.target.files;
-  const container = document.getElementById("previewContainer");
-  container.innerHTML = "";
+    const files = e.target.files;
+    const container = document.getElementById("previewContainer");
+    container.innerHTML = "";
 
-  if (!files.length){
-    container.classList.add("hidden");
-    return togglePublish();
-  }
-
-  container.classList.remove("hidden");
-
-  [...files].forEach(file => {
-    const wrap = document.createElement("div");
-    wrap.className = "cr-thumb";
-
-    if (file.type.startsWith("image/")){
-        const img = document.createElement("img");
-        img.className = "cr-thumb-img";
-        img.src = URL.createObjectURL(file);
-        wrap.appendChild(img);
-    } else {
-        const ph = document.createElement("div");
-        ph.className = "cr-file-placeholder";
-        ph.textContent = file.name;
-        wrap.appendChild(ph);
+    if (!files.length){
+        container.classList.add("hidden");
+        return;
     }
-    container.appendChild(wrap);
-  });
 
-  togglePublish();
+    container.classList.remove("hidden");
+
+    Array.from(files).forEach(file => {
+        const wrap = document.createElement("div");
+        wrap.className = "cr-thumb";
+
+        if (file.type.startsWith("image/")){
+            const img = document.createElement("img");
+            img.className = "cr-thumb-img";
+            img.src = URL.createObjectURL(file);
+            wrap.appendChild(img);
+        } else {
+            const ph = document.createElement("div");
+            ph.className = "cr-file-placeholder";
+            ph.textContent = file.name.length > 15 ? file.name.substring(0, 15) + '...' : file.name;
+            wrap.appendChild(ph);
+        }
+        container.appendChild(wrap);
+    });
 }
 
-id_title.addEventListener("input", togglePublish);
-id_media.addEventListener("change", togglePublish);
+// Event listeners
+document.getElementById('id_title').addEventListener('input', togglePublish);
+document.getElementById('id_content').addEventListener('input', togglePublish);
+document.getElementById('id_media').addEventListener('change', previewFiles);
 </script>
 
 {% endblock %}

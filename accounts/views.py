@@ -255,3 +255,5 @@ def get_investor_calendly_info(request, investor_id):
             'success': False,
             'error': 'Investisseur non trouvé'
         }, status=404)
+    
+

@@ -1,6 +1,6 @@
 from django.views.generic import ListView, DetailView
 from django.db.models import Q
-from .models import Article, Category
+from .models import Article, Category, GlossaryEntry  # Add GlossaryEntry
 
 class JournalListView(ListView):
     template_name = "blog/journal_list.html"
@@ -32,12 +32,12 @@ class ArticleDetailView(DetailView):
     def get_queryset(self):
         return Article.objects.filter(status="published").select_related("author", "category").prefetch_related("media")
 
+
 class GlossaryListView(ListView):
     template_name = "blog/glossary_list.html"
-    model = Article
+    model = GlossaryEntry  # Use GlossaryEntry model
     context_object_name = "entries"
-    paginate_by = 50
-
+    
     def get_queryset(self):
-        # For simplicity, use articles tagged/category 'lexique' or filter by a special flag in future
-        return Article.objects.filter(status="published", category__name__icontains="lexique").order_by("-published_at")
+        # Return all glossary entries ordered
+        return GlossaryEntry.objects.all().order_by('order', 'title')
