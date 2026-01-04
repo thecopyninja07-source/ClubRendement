@@ -1,0 +1,160 @@
+{% extends "blog/base_blog.html" %}
+{% load static %}
+
+{% block title %}Le Journal de l'Investisseur — Club Rendement+{% endblock %}
+{% block description %}L'immobilier rentable commence par la connaissance. Ici, on apprend à analyser, comparer, investir — sans improviser.{% endblock %}
+
+{% block journal_hero %}
+
+<section class="journal-hero-editorial">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title poppins">Journal de l'Investisseur</h1>
+        <p class="hero-subtitle">
+            L'immobilier rentable commence par la connaissance.<br>
+            Ici, on apprend à analyser, comparer, investir — sans improviser.
+        </p>
+        <p class="hero-subtitle" style="font-style: italic; font-size: 1.2rem; margin-top: 1rem;">
+            "La stratégie avant l'achat. La réflexion avant l'action."
+        </p>
+        <div class="hero-cta">
+            <a href="{% url 'home' %}" class="btn btn-white">Commencer mon parcours</a>
+            <a href="{% url 'register_investor' %}" class="btn btn-outline">Rejoindre la communauté</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block journal_body %}
+<!-- FILTERS SECTION -->
+<section class="journal-filters">
+    <div class="filter-pills">
+        <button class="pill active" data-filter="all">Tous les articles</button>
+        {% for category in categories %}
+        <button class="pill" data-filter="{{ category.slug }}">{{ category.name }}</button>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- FEATURED ARTICLES SECTION -->
+<section class="articles-section">
+    <h2 class="section-title">Articles à la Une</h2>
+    <p class="section-subtitle">Découvrez nos analyses stratégiques pour investir avec méthode et confiance</p>
+    
+    <div class="article-grid">
+        {% for article in articles %}
+        <article class="article-card" data-category="{{ article.category.slug }}">
+            {% if article.cover %}
+            <a href="{{ article.get_absolute_url }}">
+                <img src="{{ article.cover.url }}" alt="{{ article.title }}" class="article-image">
+            </a>
+            {% endif %}
+            <div class="article-content">
+                <h3 class="article-title">
+                    <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+                </h3>
+                <p class="article-excerpt">{{ article.excerpt|truncatechars:120 }}</p>
+                <a href="{{ article.get_absolute_url }}" class="article-read">Lire l'article →</a>
+            </div>
+        </article>
+        {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+            <p style="color: var(--light-grey); font-size: 1.2rem;">Aucun article trouvé pour le moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- GUIDES & METHODS SECTION -->
+<section class="guides-section">
+    <div class="container">
+        <h2 class="section-title">Guides & Méthodes</h2>
+        <p class="section-subtitle">Des ressources pratiques pour structurer votre approche d'investissement</p>
+        
+        <div class="guides-grid">
+            <div class="guide-card">
+                <div class="guide-icon">📍</div>
+                <h3 class="guide-title">Choisir sa zone en Tunisie</h3>
+                <p class="guide-description">L'analyse territoriale sans intuition - comprendre les dynamiques locales et les potentiels de rendement</p>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-icon">💰</div>
+                <h3 class="guide-title">Comprendre le crédit immobilier</h3>
+                <p class="guide-description">Comment optimiser son dossier bancaire et négocier les meilleures conditions de financement</p>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-icon">📊</div>
+                <h3 class="guide-title">Méthode d'évaluation d'un bien</h3>
+                <p class="guide-description">Du brut au net → comprendre ce qui compte réellement dans le calcul de rentabilité</p>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-icon">📅</div>
+                <h3 class="guide-title">Plan en 90 jours pour investir</h3>
+                <p class="guide-description">Structure, milestones, discipline - un roadmap concret pour passer à l'action efficacement</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CASE STUDIES SECTION -->
+<section class="cases-section">
+    <div class="container">
+        <h2 class="section-title">Études de Cas Réelles</h2>
+        <p class="section-subtitle">Des exemples concrets d'investissements réussis avec Club Rendement+</p>
+        
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-number">CAS 01</div>
+                <h3 class="case-title">Investir depuis l'étranger</h3>
+                <p class="case-description">Tunis Nord, rendement net de 8% - stratégie de gestion à distance optimisée pour expatriés</p>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-number">CAS 02</div>
+                <h3 class="case-title">Stratégie Airbnb à Hammamet</h3>
+                <p class="case-description">Gestion distance optimisée - saisonnalité maîtrisée et rentabilité maximisée en zone touristique</p>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-number">CAS 03</div>
+                <h3 class="case-title">Bloc résidentiel à Sousse</h3>
+                <p class="case-description">Effet de levier maîtrisé - acquisition groupée avec optimisation fiscale et gestion centralisée</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LEXICON SECTION -->
+
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+    <div class="container">
+        <h2>"Clarté → Confiance → Action."</h2>
+        <p>
+            Les meilleures décisions sont celles que l'on prend avec méthode.<br>
+            Passe du contenu à l'action — commençons ton diagnostic.
+        </p>
+        <a href="{% url 'register_investor' %}" class="btn btn-red">Définir mon profil investisseur</a>
+    </div>
+</section>
+
+<!-- PAGINATION -->
+{% if is_paginated %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}
+    <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ page_obj.previous_page_number }}">← Précédent</a>
+    {% endif %}
+    
+    <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    
+    {% if page_obj.has_next %}
+    <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ page_obj.next_page_number }}">Suivant →</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

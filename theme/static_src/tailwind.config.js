@@ -1,9 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    '../../templates/**/*.html',
-    '../../**/templates/**/*.html',
+    // main templates folder
+    "../../templates/**/*.html",
+
+    // accounts app templates
+    "../../accounts/templates/**/*.html",
+
+    // dashboard app templates
+    "../../dashboard/templates/**/*.html",
+
+    // theme templates
+    "./templates/**/*.html"
   ],
+
   theme: {
     extend: {
       colors: {
@@ -18,5 +28,6 @@ module.exports = {
       },
     },
   },
+
   plugins: [],
-}
+};

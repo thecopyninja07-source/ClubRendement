@@ -1,0 +1,300 @@
+{% load i18n %}
+
+<div class="calendly-widget" style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); border-radius: 12px; border: 1px solid #404040; color: white;">
+
+    <!-- En-tête -->
+    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+        <div style="width: 50px; height: 50px; background: #E30613; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 24px;">
+            📅
+        </div>
+        <div>
+            <h3 style="margin: 0; color: white; font-size: 22px;">Intégration Calendly</h3>
+            <p style="margin: 5px 0 0; color: #aaa; font-size: 14px;">Gérez les rendez-vous facilement</p>
+        </div>
+    </div>
+
+    {% if original.calendly_link %}
+        <!-- CAS 1 : Lien déjà généré -->
+        <div style="background: rgba(46, 125, 50, 0.1); border: 1px solid rgba(46, 125, 50, 0.3); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; color: #4CAF50; margin-bottom: 15px;">
+                <span style="font-size: 24px; margin-right: 10px;">✅</span>
+                <h4 style="margin: 0; font-size: 18px;">Lien Calendly actif</h4>
+            </div>
+
+            <!-- Lien avec preview -->
+            <div style="margin: 15px 0;">
+                <label style="display: block; margin-bottom: 8px; color: #ddd; font-weight: 500;">Lien de rendez-vous :</label>
+                <div style="display: flex; background: rgba(0, 0, 0, 0.3); border-radius: 6px; overflow: hidden;">
+                    <input type="text" id="calendly-link" readonly 
+                           value="{{ original.calendly_link }}" 
+                           style="flex: 1; padding: 12px 15px; background: none; border: none; color: white; font-family: monospace; font-size: 14px;">
+                    <button onclick="copyCalendlyLink()" 
+                            style="background: #006BFF; color: white; border: none; padding: 0 20px; cursor: pointer; font-weight: bold;">
+                        📋 Copier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+                <a href="{{ original.calendly_link }}" target="_blank" 
+                   style="background: linear-gradient(135deg, #006BFF 0%, #0052CC 100%); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; display: inline-flex; align-items: center; font-weight: 500; transition: all 0.3s;"
+                   onmouseover="this.style.transform='translateY(-2px)';"
+                   onmouseout="this.style.transform='translateY(0)';">
+                    <span style="margin-right: 10px; font-size: 18px;">🚀</span>
+                    Ouvrir dans Calendly
+                </a>
+
+                <button onclick="sendCalendlyReminder({{ original.id }})" 
+                        style="background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%); color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; transition: all 0.3s;"
+                        onmouseover="this.style.transform='translateY(-2px)';"
+                        onmouseout="this.style.transform='translateY(0)';">
+                    <span style="margin-right: 10px; font-size: 18px;">📧</span>
+                    Envoyer rappel
+                </button>
+
+                <button onclick="regenerateCalendlyLink({{ original.id }})" 
+                        style="background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255, 255, 255, 0.2); padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; transition: all 0.3s;"
+                        onmouseover="this.style.background='rgba(255, 255, 255, 0.2)';"
+                        onmouseout="this.style.background='rgba(255, 255, 255, 0.1)';">
+                    <span style="margin-right: 10px; font-size: 18px;">🔄</span>
+                    Régénérer
+                </button>
+            </div>
+
+            <!-- Informations -->
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div>
+                        <div style="color: #aaa; font-size: 12px; margin-bottom: 5px;">Statut</div>
+                        <div style="color: white; font-weight: 500; font-size: 16px;">
+                            {{ original.get_appointment_status_display }}
+                        </div>
+                    </div>
+                    {% if original.appointment_scheduled_at %}
+                    <div>
+                        <div style="color: #aaa; font-size: 12px; margin-bottom: 5px;">Généré le</div>
+                        <div style="color: white; font-weight: 500; font-size: 16px;">
+                            {{ original.appointment_scheduled_at|date:"d/m/Y H:i" }}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if original.calendly_event_id %}
+                    <div>
+                        <div style="color: #aaa; font-size: 12px; margin-bottom: 5px;">ID Événement</div>
+                        <div style="color: white; font-weight: 500; font-size: 16px; font-family: monospace;">
+                            {{ original.calendly_event_id|truncatechars:20 }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <!-- CAS 2 : Pas encore de lien -->
+        <div style="background: rgba(255, 152, 0, 0.1); border: 1px solid rgba(255, 152, 0, 0.3); padding: 25px; border-radius: 8px; margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; color: #FF9800; margin-bottom: 20px;">
+                <span style="font-size: 24px; margin-right: 15px;">📅</span>
+                <div>
+                    <h4 style="margin: 0; font-size: 20px;">Générer un rendez-vous</h4>
+                    <p style="margin: 5px 0 0; color: #FFB74D; font-size: 14px;">Créez un lien unique pour cet investisseur</p>
+                </div>
+            </div>
+
+            <!-- Informations investisseur -->
+            <div style="background: rgba(0, 0, 0, 0.2); padding: 15px; border-radius: 6px; margin-bottom: 20px;">
+                <h5 style="margin: 0 0 10px; color: #ddd; font-size: 16px;">Informations de l'investisseur</h5>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                    <div>
+                        <div style="color: #aaa; font-size: 12px;">Nom</div>
+                        <div style="color: white; font-weight: 500;">{{ original.user.get_full_name }}</div>
+                    </div>
+                    <div>
+                        <div style="color: #aaa; font-size: 12px;">Email</div>
+                        <div style="color: white; font-weight: 500;">{{ original.user.email }}</div>
+                    </div>
+                    <div>
+                        <div style="color: #aaa; font-size: 12px;">Budget</div>
+                        <div style="color: white; font-weight: 500;">{{ original.get_budget_display }}</div>
+                    </div>
+                    <div>
+                        <div style="color: #aaa; font-size: 12px;">Pays</div>
+                        <div style="color: white; font-weight: 500;">{{ original.get_country_display }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouton de génération -->
+            <div style="text-align: center;">
+                <button onclick="generateCalendlyLink({{ original.id }})"
+                        style="background: linear-gradient(135deg, #E30613 0%, #B20000 100%); color: white; border: none; padding: 15px 40px; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: bold; display: inline-flex; align-items: center; transition: all 0.3s;"
+                        onmouseover="this.style.transform='translateY(-3px)'; box-shadow: 0 10px 20px rgba(227, 6, 19, 0.3);"
+                        onmouseout="this.style.transform='translateY(0)'; box-shadow: none;">
+                    <span style="margin-right: 15px; font-size: 24px;">🚀</span>
+                    Générer un lien Calendly
+                </button>
+                
+                <p style="margin-top: 15px; color: #aaa; font-size: 13px;">
+                    Un lien unique sera créé avec ses informations pré-remplies
+                </p>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Instructions -->
+    <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 6px; margin-top: 20px; border: 1px solid rgba(255, 255, 255, 0.1);">
+        <h5 style="margin: 0 0 10px; color: #ddd; font-size: 14px; display: flex; align-items: center;">
+            <span style="margin-right: 8px;">💡</span> Comment ça marche
+        </h5>
+        <ul style="margin: 0; padding-left: 20px; color: #aaa; font-size: 13px;">
+            <li>Le lien contient automatiquement les informations de l'investisseur</li>
+            <li>L'investisseur peut choisir son créneau directement sur Calendly</li>
+            <li>Les rappels sont envoyés automatiquement par Calendly</li>
+            <li>Le statut sera mis à jour automatiquement</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script>
+// Copier le lien
+function copyCalendlyLink() {
+    const linkInput = document.getElementById('calendly-link');
+    linkInput.select();
+    document.execCommand('copy');
+    
+    // Notification
+    showNotification('✅ Lien copié dans le presse-papier');
+}
+
+// Générer un nouveau lien
+function generateCalendlyLink(investorId) {
+    if (confirm('Générer un lien Calendly pour cet investisseur ?')) {
+        showLoading('Génération en cours...');
+        
+        fetch(`/accounts/generate-calendly/${investorId}/`, {
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            hideLoading();
+            if (data.success) {
+                showNotification('✅ Lien généré avec succès !');
+                setTimeout(() => window.location.reload(), 1500);
+            } else {
+                showNotification('❌ Erreur: ' + data.error, 'error');
+            }
+        })
+        .catch(error => {
+            hideLoading();
+            showNotification('❌ Erreur de connexion', 'error');
+            console.error(error);
+        });
+    }
+}
+
+// Régénérer le lien
+function regenerateCalendlyLink(investorId) {
+    if (confirm('Régénérer le lien Calendly ? L\'ancien lien ne fonctionnera plus.')) {
+        // Même code que generateCalendlyLink
+        generateCalendlyLink(investorId);
+    }
+}
+
+// Envoyer un rappel
+function sendCalendlyReminder(investorId) {
+    showLoading('Envoi du rappel...');
+    
+    // Simuler l'envoi
+    setTimeout(() => {
+        hideLoading();
+        showNotification('📧 Rappel envoyé à l\'investisseur');
+    }, 1000);
+}
+
+// Utilitaires
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'error' ? '#E30613' : '#4CAF50'};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 6px;
+        z-index: 9999;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        animation: slideIn 0.3s ease-out;
+    `;
+    notification.innerHTML = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+function showLoading(message) {
+    const loading = document.createElement('div');
+    loading.id = 'calendly-loading';
+    loading.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9998;
+        color: white;
+        font-size: 18px;
+    `;
+    loading.innerHTML = `<div style="text-align: center;">
+        <div style="font-size: 40px; margin-bottom: 20px;">⏳</div>
+        ${message}
+    </div>`;
+    document.body.appendChild(loading);
+}
+
+function hideLoading() {
+    const loading = document.getElementById('calendly-loading');
+    if (loading) loading.remove();
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Styles d'animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+</script>

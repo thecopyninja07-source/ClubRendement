@@ -1,0 +1,201 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<!-- LOAD YOUR CSS FROM STATICFILES -->
+<link rel="stylesheet" href="{% static 'admin/blog_create.css' %}?v=1.0">
+
+<!-- ADD EXTRA CANAL+ STYLES -->
+<style>
+/* CANAL+ OVERRIDES */
+.cr-wrapper {
+    border: 2px solid #E30613 !important;
+    border-radius: 12px !important;
+    padding: 25px !important;
+    background: #000 !important;
+    margin-top: 25px !important;
+    box-shadow: 0 0 25px rgba(227, 6, 19, 0.2) !important;
+}
+
+.cr-input {
+    width: 100% !important;
+    background: #111 !important;
+    color: white !important;
+    border: 0.8px solid #333 !important;
+    padding: 12px 15px !important;
+    border-radius: 6px !important;
+    margin-bottom: 15px !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+    box-sizing: border-box !important;
+}
+
+.cr-textarea {
+    width: 100% !important;
+    background: #111 !important;
+    color: white !important;
+    border: 0.8px solid #333 !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+    min-height: 20px !important;
+    max-width: 100% !important;
+    resize: vertical !important;
+    box-sizing: border-box !important;
+    display: block !important;
+}
+
+.cr-select {
+    background: #111 !important;
+    color: white !important;
+    border: 1px solid #333 !important;
+    padding: 1px 15px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    flex: 1 !important;
+    min-width: 150px !important;
+    box-sizing: border-box !important;
+    height: 40px !important;
+    display: inline-block !important;
+}
+
+.cr-publish-btn {
+    background: #E30613 !important;
+    color: white !important;
+    font-weight: 700 !important;
+    width: 100% !important;
+    padding: 14px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    margin-top: 20px !important;
+    font-size: 15px !important;
+}
+
+.cr-publish-btn:hover {
+    background: #b50510 !important;
+}
+
+.author-display {
+    background: #1a1a1a !important;
+    color: #aaa !important;
+    cursor: not-allowed !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cr-wrapper cr-card">
+    <!-- DEBUG: Remove this after it works -->
+    <div style="background: #E30613; color: white; padding: 10px; margin-bottom: 20px; border-radius: 6px; font-weight: bold;">
+        ✅ Custom Admin Form Loaded | CSS: staticfiles/admin/blog_create.css
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background: rgba(227, 6, 19, 0.1); border: 1px solid #E30613; border-radius: 6px; padding: 10px; margin-bottom: 20px; color: white;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="cr-header">
+        <div class="cr-avatar">
+            <span class="cr-avatar-letter">{{ request.user.username|first|upper }}</span>
+        </div>
+        <div class="cr-username">{{ request.user.username }}</div>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label class="cr-label">Titre *</label>
+        <input type="text" name="title" class="cr-input cr-input-title" required value="{{ form.title.value|default:'' }}">
+
+        <label class="cr-label">Résumé</label>
+        <input type="text" name="excerpt" class="cr-input" value="{{ form.excerpt.value|default:'' }}">
+
+        <label class="cr-label">Contenu *</label>
+        <textarea name="content" class="cr-textarea" required>{{ form.content.value|default:'' }}</textarea>
+
+        <!-- CATEGORY -->
+        <label class="cr-label">Catégorie</label>
+        <div class="cr-meta">
+            <select name="category" class="cr-select">
+                <option value="">-- choisir --</option>
+                {% for cat in form.fields.category.queryset %}
+                    <option value="{{ cat.id }}" {% if form.category.value == cat.id %}selected{% endif %}>
+                        {{ cat.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- COVER IMAGE -->
+        <label class="cr-label">📷 Image de couverture</label>
+        <div class="cr-upload-btn">
+            📁 Choisir un fichier
+            <input type="file" name="cover" accept="image/*">
+        </div>
+
+        <!-- MEDIA -->
+        <label class="cr-label">📎 Ajouter photos / vidéos</label>
+        <div class="cr-upload-btn">
+            📁 Choisir des fichiers
+            <input type="file" name="media_files" multiple>
+        </div>
+
+        <!-- EMOTION -->
+        <label class="cr-label">Émotion</label>
+        <div class="cr-meta">
+            <select name="emotion" class="cr-select">
+                <option value="">-- choisir --</option>
+                <option value="🔥">🔥 Motivation</option>
+                <option value="😎">😎 Confiance</option>
+                <option value="⚡">⚡ Boost</option>
+            </select>
+        </div>
+
+        <!-- STATUS -->
+        <label class="cr-label">Statut</label>
+        <div class="cr-meta">
+            <select name="status" class="cr-select">
+                <option value="draft">📝 Brouillon</option>
+                <option value="published">🚀 Publier</option>
+            </select>
+        </div>
+
+        <!-- PREVIEW AREA -->
+        <div class="cr-preview hidden">
+            <!-- Media previews will go here -->
+        </div>
+
+        <div class="cr-footer">
+            <a href="{% url 'admin:blog_article_changelist' %}" class="cr-cancel">Annuler</a>
+            <button type="submit" class="cr-publish">Publier</button>
+        </div>
+    </form>
+</div>
+
+<script>
+// Simple script to show selected file names
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInputs = document.querySelectorAll('input[type="file"]');
+    
+    fileInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const parent = this.parentElement;
+            if (this.files.length > 0) {
+                parent.style.background = '#1a1a1a';
+                parent.style.borderColor = '#E30613';
+                parent.innerHTML = `📁 ${this.files.length} fichier(s) sélectionné(s)`;
+                parent.appendChild(this);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

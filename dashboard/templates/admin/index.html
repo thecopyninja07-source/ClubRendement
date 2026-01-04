@@ -1,0 +1,739 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    /* ==================== STYLES CANAL+ POUR DASHBOARD ==================== */
+    
+    /* Widget principal avec header spécial */
+    .cr-admin-widget {
+        background: #111111;
+        border: 2px solid #E30613;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 30px 0;
+        box-shadow: 0 8px 32px rgba(227, 6, 19, 0.15);
+        animation: fadeIn 0.5s ease;
+        position: relative; /* Pour le compteur positionné en absolu */
+    }
+    
+    /* Header du widget avec titre et boutons alignés */
+    .cr-widget-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .cr-widget-title {
+        color: #FFFFFF;
+        border-bottom: 3px solid #E30613;
+        padding-bottom: 15px;
+        font-size: 22px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 300px;
+    }
+    
+    .cr-widget-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    /* Compteur dans le dashboard (aligné à gauche) */
+    .cr-dashboard-counter {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #000000;
+        border: 2px solid #E30613;
+        border-radius: 20px;
+        padding: 8px 18px;
+        box-shadow: 0 4px 15px rgba(227, 6, 19, 0.4);
+    }
+    
+    /* CREATE POST BUTTON (aligné à droite) */
+    .cr-create-post-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #E30613;
+        color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        border: 2px solid #E30613;
+        box-shadow: 0 4px 12px rgba(227, 6, 19, 0.35);
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.25s ease;
+        white-space: nowrap;
+    }
+    
+    .cr-create-post-btn:hover {
+        background: #000000;
+        color: #E30613;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(227, 6, 19, 0.45);
+    }
+    
+    .cr-counter-dot {
+        width: 10px;
+        height: 10px;
+        background: #4CAF50;
+        border-radius: 50%;
+        animation: pulseDot 2s infinite;
+        box-shadow: 0 0 8px #4CAF50;
+    }
+    
+    @keyframes pulseDot {
+        0% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.1); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+    
+    .cr-counter-number {
+        font-size: 20px;
+        font-weight: 700;
+        color: #FFFFFF;
+        font-family: 'Arial', sans-serif;
+        min-width: 30px;
+        text-align: center;
+    }
+    
+    .cr-counter-label {
+        font-size: 11px;
+        color: #888888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+    
+    /* Table des investisseurs */
+    .cr-investors-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #000000;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #333333;
+        margin-top: 20px;
+    }
+    
+    .cr-investors-table th {
+        background: #E30613;
+        color: #FFFFFF;
+        padding: 16px 20px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: none;
+    }
+    
+    .cr-investors-table td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #333333;
+        color: #FFFFFF;
+        font-size: 14px;
+    }
+    
+    .cr-investors-table tr:hover {
+        background: rgba(227, 6, 19, 0.1);
+    }
+    
+    .cr-investors-table tr.new-row {
+        background: rgba(227, 6, 19, 0.05);
+        animation: highlightRow 2s ease;
+    }
+    
+    @keyframes highlightRow {
+        0% { background: rgba(227, 6, 19, 0.3); }
+        100% { background: rgba(227, 6, 19, 0.05); }
+    }
+    
+    /* Badges de statut */
+    .cr-status-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    
+    .profil_recu { background: rgba(227, 6, 19, 0.2); color: #E30613; }
+    .a_contacter { background: rgba(255, 193, 7, 0.2); color: #FFC107; }
+    .rdv_planifie { background: rgba(76, 175, 80, 0.2); color: #4CAF50; }
+    .diagnostic_fait { background: rgba(156, 39, 176, 0.2); color: #9C27B0; }
+    .proposition_envoyee { background: rgba(255, 152, 0, 0.2); color: #FF9800; }
+    .negociation { background: rgba(233, 30, 99, 0.2); color: #E91E63; }
+    .complete { background: rgba(76, 175, 80, 0.3); color: #4CAF50; }
+    .perdu { background: rgba(244, 67, 54, 0.2); color: #F44336; }
+    
+    /* Liens */
+    .cr-view-link {
+        background: #E30613;
+        color: #FFFFFF;
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        display: inline-block;
+        border: 2px solid #E30613;
+    }
+    
+    .cr-view-link:hover {
+        background: transparent;
+        color: #E30613;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3);
+    }
+    
+    /* Notification toast simplifiée */
+    .cr-notification-toast {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        background: #111111;
+        color: #FFFFFF;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 8px 30px rgba(227, 6, 19, 0.4);
+        z-index: 9999;
+        max-width: 350px;
+        border-left: 5px solid #4CAF50;
+        animation: crSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        font-family: 'Arial', sans-serif;
+    }
+    
+    .cr-notification-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+    
+    .cr-notification-icon {
+        background: #4CAF50;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+    
+    .cr-notification-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #FFFFFF;
+        flex: 1;
+    }
+    
+    .cr-notification-time {
+        font-size: 11px;
+        color: #888888;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2px 8px;
+        border-radius: 10px;
+    }
+    
+    .cr-notification-content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .cr-investor-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: #E30613;
+    }
+    
+    .cr-investor-budget {
+        font-size: 14px;
+        color: #4CAF50;
+        font-weight: 500;
+    }
+    
+    .cr-investor-date {
+        font-size: 12px;
+        color: #888888;
+        font-style: italic;
+    }
+    
+    .cr-notification-close {
+        background: transparent;
+        border: none;
+        color: #888888;
+        cursor: pointer;
+        font-size: 20px;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.3s ease;
+    }
+    
+    .cr-notification-close:hover {
+        color: #E30613;
+    }
+    
+    @keyframes crSlideIn {
+        from { 
+            transform: translateX(100%) translateY(-20px); 
+            opacity: 0; 
+        }
+        to { 
+            transform: translateX(0) translateY(0); 
+            opacity: 1; 
+        }
+    }
+    
+    /* Spinner de chargement */
+    .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #333;
+        border-top: 4px solid #E30613;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Animation pour le compteur */
+    @keyframes counterBounce {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .cr-widget-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .cr-widget-title {
+            min-width: auto;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .cr-widget-controls {
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .cr-dashboard-counter,
+        .cr-create-post-btn {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Widget principal -->
+<div class="cr-admin-widget">
+    <!-- Header avec titre, compteur et bouton alignés -->
+    <div class="cr-widget-header">
+        <!-- Titre à gauche -->
+        <div class="cr-widget-title">
+            📊 Dashboard Club Rendement+
+        </div>
+        
+        <!-- Contrôles à droite (compteur + bouton) -->
+        <div class="cr-widget-controls">
+            <!-- Compteur d'investisseurs -->
+            <div class="cr-dashboard-counter">
+                <div class="cr-counter-dot"></div>
+                <div class="cr-counter-number" id="dashboard-counter-number">0</div>
+                <div class="cr-counter-label">Investisseurs</div>
+            </div>
+            
+            <!-- Bouton Create Post -->
+            <a href="/admin/blog/article/add/" class="cr-create-post-btn">
+                <i class="fas fa-plus-circle"></i>
+                Create Post
+            </a>
+        </div>
+    </div>
+    
+    <!-- Tableau des investisseurs -->
+    <table class="cr-investors-table">
+        <thead>
+            <tr>
+                <th>Investisseur</th>
+                <th>Pays</th>
+                <th>Statut</th>
+                <th>Date d'inscription</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cr-investors-tbody">
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 40px; color: #888;">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                        <div class="spinner"></div>
+                        <span>Connexion au dashboard...</span>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Container pour les notifications -->
+<div id="cr-notification-container"></div>
+
+<script>
+let investorsData = [];
+let totalInvestors = 0;
+
+const adminTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const ws = new WebSocket('ws://' + window.location.host + '/ws/admin/dashboard/');
+
+// Fonction pour formater la date
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffMs = now - date;
+    const diffMins = Math.floor(diffMs / 60000);
+    
+    if (diffMins < 1) {
+        return "À l'instant";
+    } else if (diffMins < 60) {
+        return `Il y a ${diffMins} min`;
+    } else if (diffMins < 1440) {
+        const hours = Math.floor(diffMins / 60);
+        return `Il y a ${hours} h`;
+    } else {
+        return date.toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+}
+
+// Fonction pour afficher les notifications simplifiées
+function showNewInvestorNotification(investor) {
+    const container = document.getElementById('cr-notification-container');
+    
+    // Limiter à 3 notifications maximum
+    if (container.children.length >= 3) {
+        container.removeChild(container.lastChild);
+    }
+    
+    const notification = document.createElement('div');
+    notification.className = 'cr-notification-toast';
+    notification.innerHTML = `
+        <div class="cr-notification-header">
+            <div class="cr-notification-icon">👤</div>
+            <div class="cr-notification-title">NOUVEL INVESTISSEUR</div>
+            <div class="cr-notification-time">${formatDate(investor.timestamp || investor.created_at || new Date())}</div>
+            <button class="cr-notification-close">&times;</button>
+        </div>
+        <div class="cr-notification-content">
+            <div class="cr-investor-name">${investor.name || 'Investisseur'}</div>
+            <div class="cr-investor-budget">💰 Budget: ${investor.budget || 'Non spécifié'}</div>
+            <div class="cr-investor-date">Inscrit: ${investor.created_at ? formatDate(investor.created_at) : "Aujourd'hui"}</div>
+        </div>
+    `;
+    
+    // Insérer au début
+    container.insertBefore(notification, container.firstChild);
+    
+    // Fermer la notification
+    notification.querySelector('.cr-notification-close').addEventListener('click', () => {
+        notification.remove();
+    });
+    
+    // Auto-fermer après 8 secondes
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.remove();
+        }
+    }, 8000);
+    
+    // Animation d'entrée
+    notification.style.animation = 'crSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+}
+
+// Mettre à jour le compteur du dashboard
+function updateDashboardCounter() {
+    const counterElement = document.getElementById('dashboard-counter-number');
+    const oldValue = parseInt(counterElement.textContent) || 0;
+    const newValue = totalInvestors;
+    
+    counterElement.textContent = newValue;
+    
+    // Animation du changement
+    if (newValue > oldValue) {
+        counterElement.style.color = '#4CAF50';
+        counterElement.style.animation = 'counterBounce 0.5s ease';
+        
+        // Réinitialiser l'animation après
+        setTimeout(() => {
+            counterElement.style.animation = '';
+            counterElement.style.color = '#FFFFFF';
+        }, 500);
+        
+        // Animer le point vert aussi
+        const dot = document.querySelector('.cr-counter-dot');
+        if (dot) {
+            dot.style.animation = 'pulseDot 0.5s 3';
+        }
+    }
+}
+
+ws.onopen = () => {
+    console.log('WebSocket connecté');
+    ws.send(JSON.stringify({ 
+        type: 'set_timezone', 
+        timezone: adminTimezone,
+        action: 'get_stats'
+    }));
+    
+    // Montrer notification de connexion
+    const notification = document.createElement('div');
+    notification.className = 'cr-notification-toast';
+    notification.innerHTML = `
+        <div class="cr-notification-header">
+            <div class="cr-notification-icon">🔗</div>
+            <div class="cr-notification-title">CONNECTÉ</div>
+            <div class="cr-notification-time">Maintenant</div>
+            <button class="cr-notification-close">&times;</button>
+        </div>
+        <div class="cr-notification-content">
+            <div style="color: #4CAF50; font-size: 14px;">Dashboard connecté en temps réel</div>
+        </div>
+    `;
+    document.getElementById('cr-notification-container').appendChild(notification);
+    
+    // Fermer auto
+    setTimeout(() => notification.remove(), 3000);
+};
+
+ws.onerror = (error) => {
+    console.error('Erreur WebSocket:', error);
+};
+
+ws.onclose = () => {
+    console.log('WebSocket déconnecté');
+    // Tentative de reconnexion
+    setTimeout(() => {
+        location.reload();
+    }, 5000);
+};
+
+ws.onmessage = (event) => {
+    try {
+        const data = JSON.parse(event.data);
+        
+        if (data.type === 'initial_data') {
+            investorsData = data.recent_investors || [];
+            totalInvestors = investorsData.length;
+            updateInvestorsTable(investorsData);
+            updateDashboardCounter();
+        }
+        
+        if (data.type === 'new_investor_notification') {
+            // Ajouter au début de la liste
+            investorsData.unshift(data.investor);
+            
+            // Mettre à jour le compteur
+            totalInvestors += 1;
+            updateDashboardCounter();
+            
+            // Mettre à jour le tableau
+            addInvestorToTable(data.investor);
+            
+            // Afficher notification
+            showNewInvestorNotification(data.investor);
+            
+            // Jouer un son subtil
+            playNotificationSound();
+        }
+        
+        if (data.type === 'stats_update') {
+            if (data.total_investors !== undefined) {
+                totalInvestors = data.total_investors;
+                updateDashboardCounter();
+            }
+        }
+        
+    } catch (error) {
+        console.error('Erreur parsing JSON:', error);
+    }
+};
+
+function updateInvestorsTable(investors) {
+    const tbody = document.getElementById('cr-investors-tbody');
+    
+    if (!investors || investors.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 40px; color: #888;">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                        <span style="font-size: 48px;">📭</span>
+                        <div>
+                            <strong style="color: #E30613;">Aucun investisseur pour le moment</strong><br>
+                            <small>Les nouveaux investisseurs apparaîtront ici automatiquement</small>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    let html = '';
+    investors.forEach((investor, index) => {
+        // Highlight les 3 derniers investisseurs
+        const isNew = index < 3 ? 'new-row' : '';
+        html += `
+        <tr id="investor-${investor.id}" class="${isNew}">
+            <td>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 40px; height: 40px; background: #E30613; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        ${investor.name ? investor.name.charAt(0).toUpperCase() : '?'}
+                    </div>
+                    <div>
+                        <strong>${investor.name || 'Non spécifié'}</strong><br>
+                        <small>${investor.email || ''}</small><br>
+                        <small style="color: #E30613;">💰 ${investor.budget || 'Budget non spécifié'}</small>
+                    </div>
+                </div>
+            </td>
+            <td>${investor.country || '-'}</td>
+            <td><span class="cr-status-badge ${investor.status_raw || 'profil_recu'}">${investor.status || 'Profil reçu'}</span></td>
+            <td>
+                ${investor.created_at ? formatDate(investor.created_at) : '-'}
+                ${new Date(investor.created_at).toDateString() === new Date().toDateString() ? 
+                    '<br><small style="color: #4CAF50;">🟢 Aujourd\'hui</small>' : ''}
+            </td>
+            <td>
+                ${investor.profile_url ? 
+                    `<a href="${investor.profile_url}" class="cr-view-link" target="_blank">Voir →</a>` : 
+                    '<span style="color: #888; font-size: 12px;">-</span>'
+                }
+            </td>
+        </tr>`;
+    });
+    tbody.innerHTML = html;
+}
+
+function addInvestorToTable(investor) {
+    const tbody = document.getElementById('cr-investors-tbody');
+    
+    // Si le tableau affiche "Aucun investisseur", on le vide d'abord
+    if (tbody.children.length === 1 && tbody.children[0].children.length === 1) {
+        tbody.innerHTML = '';
+    }
+    
+    const tr = document.createElement('tr');
+    tr.id = `investor-${investor.id}`;
+    tr.className = 'new-row';
+    tr.innerHTML = `
+        <td>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 40px; height: 40px; background: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; animation: pulseDot 1s 3;">
+                    ${investor.name ? investor.name.charAt(0).toUpperCase() : 'N'}
+                </div>
+                <div>
+                    <strong>${investor.name}</strong>
+                    <span style="background: #4CAF50; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; margin-left: 5px;">NOUVEAU</span><br>
+                    <small>${investor.email || ''}</small><br>
+                    <small style="color: #4CAF50;">💰 ${investor.budget || 'Budget non spécifié'}</small>
+                </div>
+            </div>
+        </td>
+        <td>${investor.country || '-'}</td>
+        <td><span class="cr-status-badge ${investor.status_raw || 'profil_recu'}">${investor.status || 'Profil reçu'}</span></td>
+        <td>
+            ${formatDate(investor.timestamp || investor.created_at || new Date())}
+            <br><small style="color: #4CAF50;">🟢 Nouveau</small>
+        </td>
+        <td>
+            ${investor.profile_url ? 
+                `<a href="${investor.profile_url}" class="cr-view-link" target="_blank">Voir →</a>` : 
+                '<span style="color: #888; font-size: 12px;">-</span>'
+            }
+        </td>
+    `;
+    
+    tbody.insertBefore(tr, tbody.firstChild);
+    
+    // Limiter à 10 entrées maximum
+    while (tbody.children.length > 10) {
+        tbody.removeChild(tbody.lastChild);
+    }
+    
+    // Supprimer la classe "new-row" après 3 secondes
+    setTimeout(() => {
+        tr.classList.remove('new-row');
+        tr.querySelector('div[style*="background: #4CAF50"]').style.background = '#E30613';
+    }, 3000);
+}
+
+// Son de notification subtil
+function playNotificationSound() {
+    try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.value = 1000;
+        oscillator.type = 'sine';
+        
+        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.3);
+    } catch (e) {
+        // Audio non supporté, pas d'erreur
+    }
+}
+
+// Demander des stats périodiquement
+setInterval(() => {
+    if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'get_stats' }));
+    }
+}, 30000); // Toutes les 30 secondes
+</script>
+{% endblock %}

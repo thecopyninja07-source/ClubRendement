@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils import timezone
+from datetime import timedelta
 
 class InvestorProfile(models.Model):
     # ===== USER LINK =====
@@ -85,7 +87,7 @@ class InvestorProfile(models.Model):
     PROPERTY_PREFERENCE = [
         ('new', 'Bien neuf (promoteur)'),
         ('old', 'Bien ancien / revente'),
-        ('both', 'Ouvert aux deux selon l’opportunité'),
+        ('both', 'Ouvert aux deux selon l opportunité'),
     ]
     
     property_preference = models.CharField(
@@ -145,6 +147,55 @@ class InvestorProfile(models.Model):
         default='normal',
         verbose_name="Priorité"
     )
+
+    # ===== RENDEZ-VOUS CALENDLY =====
+    calendly_link = models.URLField(
+        max_length=500,
+        blank=True,
+        verbose_name="Lien Calendly",
+        help_text="Lien de rendez-vous généré sur Calendly"
+    )
+    
+    calendly_event_id = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name="ID Événement Calendly",
+        help_text="ID unique de l'événement Calendly (automatique)"
+    )
+    
+    APPOINTMENT_STATUS = [
+        ('not_scheduled', '📅 Non planifié'),
+        ('scheduled', '📝 RDV planifié via Calendly'),
+        ('confirmed', '✅ Confirmé'),
+        ('completed', '🎯 Terminé'),
+        ('cancelled', '❌ Annulé'),
+        ('no_show', '👻 No Show'),
+    ]
+    
+    appointment_status = models.CharField(
+        max_length=20,
+        choices=APPOINTMENT_STATUS,
+        default='not_scheduled',
+        verbose_name="Statut du RDV"
+    )
+    
+    appointment_notes = models.TextField(
+        blank=True,
+        verbose_name="Notes du RDV",
+        help_text="Notes spécifiques au rendez-vous"
+    )
+    
+    appointment_scheduled_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name="RDV planifié le"
+    )
+    
+    appointment_completed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name="RDV terminé le"
+    )
     
     # ===== TIMESTAMPS =====
     created_at = models.DateTimeField(auto_now_add=True)
@@ -156,6 +207,37 @@ class InvestorProfile(models.Model):
     def get_full_name(self):
         """Get user's full name"""
         return self.user.get_full_name()
+    
+    def is_appointment_upcoming(self):
+        """Vérifie si un RDV Calendly est prévu"""
+        return self.appointment_status in ['scheduled', 'confirmed']
+    
+    def generate_calendly_link(self):
+        """
+        Génère un lien Calendly unique pour cet investisseur
+        À appeler depuis l'admin ou un script
+        """
+        # Format: https://calendly.com/ton-entreprise/30min?name=John+Doe&email=john@email.com
+        import urllib.parse
+        
+        base_url = "https://calendly.com/ton-entreprise/30min"
+        params = {
+            'name': self.user.get_full_name(),
+            'email': self.user.email,
+            'a1': f"Investisseur ID: {self.id}",
+            'a2': f"Budget: {self.get_budget_display()}",
+        }
+        
+        query_string = urllib.parse.urlencode(params)
+        link = f"{base_url}?{query_string}"
+        
+        # Sauvegarde le lien
+        self.calendly_link = link
+        self.appointment_status = 'scheduled'
+        self.appointment_scheduled_at = timezone.now()
+        self.save()
+        
+        return link
     
     class Meta:
         verbose_name = "Profil Investisseur"

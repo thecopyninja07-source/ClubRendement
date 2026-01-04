@@ -1,0 +1,287 @@
+{% extends "blog/base_blog.html" %}
+{% load static %}
+
+{% block title %}{{ article.title }} — Club Rendement+{% endblock %}
+{% block description %}{{ article.excerpt|truncatechars:160 }}{% endblock %}
+
+{% block journal_hero %}
+<style>
+    .article-detail-hero {
+        position: relative;
+        height: 60vh;
+        min-height: 400px;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        margin-bottom: 3rem;
+    }
+    
+    .article-hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('{% if article.cover %}{{ article.cover.url }}{% else %}{% static "images/default-article.jpg" %}{% endif %}');
+        background-size: cover;
+        background-position: center;
+        z-index: 1;
+    }
+    
+    .article-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.9) 100%);
+        z-index: 2;
+    }
+    
+    .article-hero-content {
+        position: relative;
+        z-index: 3;
+        padding: 3rem 2rem;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .article-detail-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+    
+    .article-meta {
+        display: flex;
+        gap: 2rem;
+        color: var(--light-grey);
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .article-category {
+        background-color: var(--red);
+        color: var(--white);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    
+    .article-detail-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 2rem 4rem;
+    }
+    
+    .article-body {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--white);
+    }
+    
+    .article-body h2, 
+    .article-body h3 {
+        font-family: 'Poppins', sans-serif;
+        color: var(--white);
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    .article-body h2 {
+        font-size: 1.8rem;
+    }
+    
+    .article-body h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: var(--red);
+    }
+    
+    .article-body p {
+        margin-bottom: 1.5rem;
+    }
+    
+    .article-body blockquote {
+        border-left: 4px solid var(--red);
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+        font-style: italic;
+        color: var(--light-grey);
+        font-size: 1.2rem;
+    }
+    
+    .article-body img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+    }
+    
+    .article-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+    
+    .gallery-item img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .gallery-item img:hover {
+        transform: scale(1.05);
+    }
+    
+    .article-footer {
+        border-top: 1px solid var(--grey);
+        padding-top: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .back-to-journal {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--red);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease-in-out;
+    }
+    
+    .back-to-journal:hover {
+        color: var(--white);
+        transform: translateX(-5px);
+    }
+    
+    .related-articles {
+        margin-top: 4rem;
+    }
+    
+    .related-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: var(--white);
+    }
+    
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .related-card {
+        background-color: var(--dark-grey);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s ease-in-out;
+    }
+    
+    .related-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(227, 6, 19, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .article-detail-title {
+            font-size: 2rem;
+        }
+        
+        .article-detail-content {
+            padding: 0 1rem 3rem;
+        }
+        
+        .article-body {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<section class="article-detail-hero">
+    <div class="article-hero-bg"></div>
+    <div class="article-hero-overlay"></div>
+    <div class="article-hero-content">
+        <span class="article-category">{{ article.category.name }}</span>
+        <h1 class="article-detail-title">{{ article.title }}</h1>
+        <div class="article-meta">
+            <span>Par {{ article.author.get_full_name|default:article.author.username }}</span>
+            <span>{{ article.published_at|date:"d F Y" }}</span>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block journal_body %}
+<article class="article-detail-content">
+    <div class="article-body">
+        {{ article.content|safe }}
+    </div>
+    
+    {% if article.media.exists %}
+    <section class="article-gallery">
+        {% for media in article.media.all %}
+        <div class="gallery-item">
+            {% if media.type == 'image' %}
+            <img src="{{ media.file.url }}" alt="{{ media.caption|default:article.title }}">
+            {% elif media.type == 'document' %}
+            <a href="{{ media.file.url }}" target="_blank" class="btn btn-outline" style="display: block; text-align: center; padding: 1rem;">
+                📄 {{ media.caption|default:"Télécharger le document" }}
+            </a>
+            {% endif %}
+            {% if media.caption %}
+            <p style="color: var(--light-grey); font-size: 0.9rem; margin-top: 0.5rem;">{{ media.caption }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+    
+    <footer class="article-footer">
+        <a href="{% url 'blog:journal_list' %}" class="back-to-journal">
+            ← Retour au Journal
+        </a>
+        
+        {% if related_articles %}
+        <section class="related-articles">
+            <h3 class="related-title">Articles Similaires</h3>
+            <div class="related-grid">
+                {% for related in related_articles %}
+                <article class="related-card">
+                    <a href="{{ related.get_absolute_url }}" style="text-decoration: none; color: inherit;">
+                        <div style="padding: 1.5rem;">
+                            <h4 style="font-family: 'Poppins', sans-serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--white);">
+                                {{ related.title }}
+                            </h4>
+                            <p style="color: var(--light-grey); font-size: 0.9rem;">
+                                {{ related.excerpt|truncatechars:80 }}
+                            </p>
+                            <span style="color: var(--red); font-size: 0.9rem; margin-top: 1rem; display: inline-block;">
+                                Lire l'article →
+                            </span>
+                        </div>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </footer>
+</article>
+{% endblock %}

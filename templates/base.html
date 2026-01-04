@@ -6,9 +6,8 @@
     <title>{% block title %}Club Rendement+{% endblock %}</title>
     
     <!-- Tailwind CSS -->
-    {% load static tailwind_tags %}
-    {% tailwind_css %}
-    
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
@@ -51,6 +50,13 @@
             background-size: 200% 200%;
             animation: gradient-shift 3s ease infinite;
         }
+        /* REMOVE OR COMMENT THIS BLOCK:
+        footer {
+            position: absolute;  
+            bottom: 0;
+        }
+        */
+
     </style>
     
     {% block extra_css %}{% endblock %}
