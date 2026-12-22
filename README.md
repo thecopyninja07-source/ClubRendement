@@ -300,4 +300,5 @@ If npm is not on your PATH, set `NPM_BIN_PATH` in your `.env` file.
 ## Author
 
 **Chadi Bahri**
+GitHub: [@thecopyninja07-source](https://github.com/thecopyninja07-source)
 Email: chadibahri44@gmail.com
