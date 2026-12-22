@@ -25,6 +25,7 @@ ALLOWED_HOSTS = [
 
 # ========== APPLICATIONS ==========
 INSTALLED_APPS = [
+    'daphne',             # ASGI runserver with WebSocket support (keep first)
     'grappelli',          # Grappelli admin interface
     'channels',           # WebSocket support
     'django.contrib.admin',
