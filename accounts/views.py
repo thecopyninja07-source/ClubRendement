@@ -1,4 +1,4 @@
-# accounts/views.py - VERSION CORRIGÉE (avec Calendly)
+# accounts/views.py - VERSION CORRIGÉE COMPLÈTE
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib import messages
@@ -9,6 +9,7 @@ from django.utils import timezone
 import urllib.parse
 from .forms import InvestorRegistrationForm
 from .models import InvestorProfile
+from blog.models import Article
 
 # ===== USER REGISTRATION =====
 
@@ -42,8 +43,8 @@ def calendly_scheduling(request, investor_id):
     if not full_name:
         full_name = user.email.split('@')[0]
     
-    # ⚠️ REMPLACE CE LIEN PAR TON LIEN CALENDLY
-    calendly_base_url = "https://calendly.com/clubrendement/diagnostic-30min"
+    # ⚠️ REMPLACE CE LIEN PAR TON LIEN CALENDLY RÉEL
+    calendly_base_url = "https://calendly.com/thecopyninja07"
     
     # Paramètres pour Calendly
     params = {
@@ -77,15 +78,110 @@ def calendly_scheduling(request, investor_id):
     return render(request, 'accounts/calendly_scheduling.html', context)
 
 
-def registration_success(request):
+def registration_success(request, investor_id):
     """Page de confirmation (après Calendly)"""
-    return render(request, 'accounts/registration_success.html')
+    investor = get_object_or_404(InvestorProfile, id=investor_id)
+    
+    # ✅ MISE À JOUR DU STATUT QUAND ILS ARRIVENT SUR CETTE PAGE
+    investor.appointment_status = 'confirmed'
+    investor.status = 'meeting_scheduled'  # Avance dans le pipeline
+    if not investor.appointment_scheduled_at:
+        investor.appointment_scheduled_at = timezone.now()
+    investor.save()
+    
+    context = {
+        'user': investor.user,
+        'investor': investor,
+        'appointment_date': investor.appointment_scheduled_at,
+    }
+    
+    return render(request, 'accounts/registration_success.html', context)
 
 
 # ===== HOMEPAGE =====
 
 def home_view(request):
-    """Page d'accueil"""
+    """Page d'accueil avec ARTICLES RÉELS du blog"""
+    
+    # GET REAL ARTICLES FROM BLOG
+    try:
+        # Get latest 3 published articles
+        real_articles = Article.objects.filter(status='published').order_by('-published_at')[:3]
+        
+        # Format them for the template
+        articles_list = []
+        for article in real_articles:
+            articles_list.append({
+                'title': article.title,
+                'excerpt': article.excerpt,
+                'date': article.published_at.strftime('%d %B %Y') if article.published_at else 'Récent',
+                'cover': article.cover,  # Pass the cover object directly
+                'get_absolute_url': article.get_absolute_url(),
+                'is_real': True,  # Flag to indicate real article
+            })
+        
+        # Add fallback placeholders if less than 3 articles
+        fallback_articles = [
+            {
+                'title': 'Les 5 erreurs à éviter pour son premier investissement immobilier',
+                'excerpt': 'Découvrez les pièges les plus courants que rencontrent les nouveaux investisseurs et comment les éviter.',
+                'date': '15 Novembre 2024',
+                'cover': None,
+                'get_absolute_url': '/journal/',
+                'is_real': False,
+            },
+            {
+                'title': 'Immobilier en Tunisie 2025: tendances et opportunités',
+                'excerpt': 'Notre analyse exclusive des quartiers prometteurs et des rendements attendus pour l\'année prochaine.',
+                'date': '8 Novembre 2024',
+                'cover': None,
+                'get_absolute_url': '/journal/',
+                'is_real': False,
+            },
+            {
+                'title': 'Leverage bancaire: bon ou mauvais plan pour l\'investisseur?',
+                'excerpt': 'Tout ce que vous devez savoir sur le crédit immobilier pour maximiser votre rendement.',
+                'date': '1 Novembre 2024',
+                'cover': None,
+                'get_absolute_url': '/journal/',
+                'is_real': False,
+            }
+        ]
+        
+        # Combine real articles with fallbacks
+        while len(articles_list) < 3:
+            articles_list.append(fallback_articles[len(articles_list)])
+            
+    except Exception as e:
+        # If there's any error, use fallback articles
+        print(f"Error fetching articles: {e}")
+        articles_list = [
+            {
+                'title': 'Les 5 erreurs à éviter pour son premier investissement immobilier',
+                'excerpt': 'Découvrez les pièges les plus courants que rencontrent les nouveaux investisseurs et comment les éviter.',
+                'date': '15 Novembre 2024',
+                'cover': None,
+                'get_absolute_url': '/journal/',
+                'is_real': False,
+            },
+            {
+                'title': 'Immobilier en Tunisie 2025: tendances et opportunités',
+                'excerpt': 'Notre analyse exclusive des quartiers prometteurs et des rendements attendus pour l\'année prochaine.',
+                'date': '8 Novembre 2024',
+                'cover': None,
+                'get_absolute_url': '/journal/',
+                'is_real': False,
+            },
+            {
+                'title': 'Leverage bancaire: bon ou mauvais plan pour l\'investisseur?',
+                'excerpt': 'Tout ce que vous devez savoir sur le crédit immobilier pour maximiser votre rendement.',
+                'date': '1 Novembre 2024',
+                'cover': None,
+                'get_absolute_url': '/journal/',
+                'is_real': False,
+            }
+        ]
+    
     context = {
         'problems': [
             {
@@ -138,23 +234,8 @@ def home_view(request):
                 ]
             }
         ],
-        'articles': [
-            {
-                'date': '15 Novembre 2024',
-                'title': 'Les 5 erreurs à éviter pour son premier investissement immobilier',
-                'excerpt': 'Découvrez les pièges les plus courants que rencontrent les nouveaux investisseurs et comment les éviter.'
-            },
-            {
-                'date': '8 Novembre 2024',
-                'title': 'Immobilier en Tunisie 2025: tendances et opportunités',
-                'excerpt': 'Notre analyse exclusive des quartiers prometteurs et des rendements attendus pour l\'année prochaine.'
-            },
-            {
-                'date': '1 Novembre 2024',
-                'title': 'Leverage bancaire: bon ou mauvais plan pour l\'investisseur?',
-                'excerpt': 'Tout ce que vous devez savoir sur le crédit immobilier pour maximiser votre rendement.'
-            }
-        ]
+        # USE REAL ARTICLES
+        'articles': articles_list
     }
     return render(request, 'home.html', context)
 
@@ -255,5 +336,11 @@ def get_investor_calendly_info(request, investor_id):
             'success': False,
             'error': 'Investisseur non trouvé'
         }, status=404)
-    
 
+
+
+def notre_approche_view(request):
+    return render(request, 'notre_approche.html')   
+
+def communaute_view(request):
+    return render(request, 'communaute.html')

@@ -1,0 +1,324 @@
+<!-- templates/communaute.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Communauté - Club Rendement+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-black">
+    <!-- Hero Section -->
+    <section class="relative py-20 bg-gradient-to-br from-black via-cr-dark to-black">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                <span class="text-cr-white">Rejoins ceux qui</span>
+                <br>
+                <span class="text-cr-red">construisent, pas ceux qui attendent</span>
+            </h1>
+            <p class="text-xl text-cr-gray max-w-3xl mx-auto mb-10">
+                Club Rendement+, c'est une communauté d'investisseurs engagés à bâtir ensemble leur indépendance financière.
+            </p>
+            <a href="/register" class="bg-cr-red text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-red-700 transition-all inline-block">
+                👥 Rejoindre la communauté
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Communauté -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-cr-red mb-2">150+</div>
+                    <div class="text-cr-gray">Membres actifs</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-cr-red mb-2">85%</div>
+                    <div class="text-cr-gray">Taux de satisfaction</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-cr-red mb-2">45</div>
+                    <div class="text-cr-gray">Projets concrétisés</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-cr-red mb-2">24/7</div>
+                    <div class="text-cr-gray">Accès communauté</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avantages Communauté -->
+    <section class="py-20 bg-cr-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-white">
+                Les avantages d'être membre
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    <div class="text-3xl mb-4">🤝</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Réseautage exclusif</h3>
+                    <p class="text-cr-gray">Rencontrez d'autres investisseurs et échangez sur vos expériences lors d'événements privés.</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    <div class="text-3xl mb-4">🎓</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Formations continues</h3>
+                    <p class="text-cr-gray">Accès à des ateliers mensuels sur la fiscalité, le financement et la gestion locative.</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    <div class="text-3xl mb-4">📈</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Opportunités réservées</h3>
+                    <p class="text-cr-gray">Premier accès aux nouvelles opportunités d'investissement avant leur publication publique.</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Forum privé</h3>
+                    <p class="text-cr-gray">Espace de discussion sécurisé pour poser vos questions et obtenir des réponses d'experts.</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    <div class="text-3xl mb-4">👨‍💼</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Conseiller dédié</h3>
+                    <p class="text-cr-gray">Un conseiller personnel qui suit votre parcours et vous guide à chaque étape.</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    <div class="text-3xl mb-4">📊</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Outils exclusifs</h3>
+                    <p class="text-cr-gray">Accès à nos calculateurs de rendement, simulateurs de prêt et tableaux de bord personnalisés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partenaires -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-10 text-center">
+                <span class="text-cr-white">Nos partenaires </span>
+                <span class="text-cr-red">de confiance</span>
+            </h2>
+
+            <!-- Carrousel de logos -->
+            <div class="relative overflow-hidden py-6">
+                <!-- Gradient fade effect on sides -->
+                <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-black to-transparent z-10"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-black to-transparent z-10"></div>
+                
+                <!-- Double marquee for seamless effect -->
+                <div class="flex">
+                    <!-- First marquee -->
+                    <div class="flex animate-marquee whitespace-nowrap">
+                        <div class="flex items-center space-x-8">
+                            <!-- Amen Bank Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/amen_bank.png' %}" 
+                                    alt="Amen Bank - بنك الأمانة" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- Banque Zitouna Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/banque_zitouna.png' %}" 
+                                    alt="Banque Zitouna - مصرف الزيتونة" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- Polytech International Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/polytech_intl.png' %}" 
+                                    alt="Polytech International" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- BIAT Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/BIAT_LOGOTYPE-768x295.jpg' %}" 
+                                    alt="BIAT - بنك تونس العربي الدولي" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- RE/MAX Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/png-transparent-remax-vip-logo.png' %}" 
+                                    alt="RE/MAX VIP" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Second identical marquee for seamless loop -->
+                    <div class="flex animate-marquee whitespace-nowrap" aria-hidden="true">
+                        <div class="flex items-center space-x-8">
+                            <!-- Amen Bank Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/amen_bank.png' %}" 
+                                    alt="Amen Bank - بنك الأمانة" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- Banque Zitouna Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/banque_zitouna.png' %}" 
+                                    alt="Banque Zitouna - مصرف الزيتونة" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- Polytech International Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/polytech_intl.png' %}" 
+                                    alt="Polytech International" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- BIAT Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/BIAT_LOGOTYPE-768x295.jpg' %}" 
+                                    alt="BIAT - بنك تونس العربي الدولي" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                            
+                            <!-- RE/MAX Logo -->
+                            <div class="flex-shrink-0 w-32 h-16 bg-white rounded-lg p-2 flex items-center justify-center">
+                                <img src="{% static 'img/png-transparent-remax-vip-logo.png' %}" 
+                                    alt="RE/MAX VIP" 
+                                    class="max-w-[120px] max-h-[60px] object-contain">
+                            </div>
+                            
+                            <!-- Spacer -->
+                            <div class="w-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animation CSS améliorée -->
+            <style>
+                @keyframes marquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-100%); }
+                }
+                .animate-marquee {
+                    animation: marquee 30s linear infinite;
+                    min-width: 200%;
+                }
+                .animate-marquee:hover {
+                    animation-play-state: paused;
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="py-20 bg-cr-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-white">
+                Ce que disent nos membres
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Ahmed B. -->
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    
+                    <p class="text-cr-gray italic mb-6">"Grâce à la communauté, j'ai pu éviter plusieurs pièges et faire mon premier investissement en toute confiance."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full mr-4 overflow-hidden border-2 border-cr-red">
+                            <img src="{% static 'img/Ahmed_B.jpg' %}" 
+                                alt="Ahmed B."
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Ahmed B.</div>
+                            <div class="text-sm text-cr-gray">Membre depuis 2023</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sarah M. -->
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    
+                    <p class="text-cr-gray italic mb-6">"Les événements en ligne m'ont permis de rencontrer des experts que je n'aurais jamais pu approcher autrement."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full mr-4 overflow-hidden border-2 border-cr-red">
+                            <img src="{% static 'img/Sarah_M.jpg' %}" 
+                                alt="Sarah M."
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Sarah M.</div>
+                            <div class="text-sm text-cr-gray">Membre depuis 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Karim T. -->
+                <div class="bg-black p-6 rounded-xl border border-cr-gray/30">
+                    
+                    <p class="text-cr-gray italic mb-6">"L'accompagnement personnalisé et le réseau m'ont permis de multiplier mes investissements par 3 en 2 ans."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full mr-4 overflow-hidden border-2 border-cr-red">
+                            <img src="{% static 'img/Karim_T.jpg' %}" 
+                                alt="Karim T."
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Karim T.</div>
+                            <div class="text-sm text-cr-gray">Membre fondateur</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-20 bg-gradient-to-r from-black to-cr-dark">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">
+                Prêt à rejoindre l'élite des investisseurs ?
+            </h2>
+            <p class="text-xl text-cr-gray mb-10 max-w-2xl mx-auto">
+                Rejoignez la communauté la plus exclusive d'investisseurs immobiliers en Tunisie.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/register" class="bg-cr-red text-white px-10 py-4 rounded-lg text-xl font-bold hover:bg-red-700 transition-all">
+                    🚀 Devenir membre
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-cr-red text-cr-red px-10 py-4 rounded-lg text-xl font-bold hover:bg-cr-red hover:text-white transition-all">
+                    Nous contacter
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

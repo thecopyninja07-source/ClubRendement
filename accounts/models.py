@@ -220,7 +220,7 @@ class InvestorProfile(models.Model):
         # Format: https://calendly.com/ton-entreprise/30min?name=John+Doe&email=john@email.com
         import urllib.parse
         
-        base_url = "https://calendly.com/ton-entreprise/30min"
+        base_url = "https://calendly.com/thecopyninja07"
         params = {
             'name': self.user.get_full_name(),
             'email': self.user.email,
