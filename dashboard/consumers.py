@@ -41,6 +41,15 @@ class AdminDashboardConsumer(AsyncWebsocketConsumer):
 
             if data.get("type") == "get_initial_data":
                 await self.send_initial_data()
+                
+            if data.get("type") == "get_stats":
+                stats = await self.get_dashboard_stats()
+                await self.send(json.dumps({
+                    "type": "stats_update",
+                    "stats": stats,
+                    "total_investors": stats["total_investors"]
+                }))
+                
         except json.JSONDecodeError:
             pass
 
@@ -50,24 +59,30 @@ class AdminDashboardConsumer(AsyncWebsocketConsumer):
         await self.send(json.dumps({
             "type": "initial_data",
             "stats": stats,
+            "total_investors": stats["total_investors"],
             "recent_investors": recent
         }))
 
     async def new_investor_notification(self, event):
-        event_data = event
-        try:
-            if "investor" in event_data and "timestamp_utc" in event_data["investor"]:
+        # Convert UTC time to admin's timezone
+        if "investor" in event and "timestamp_utc" in event["investor"]:
+            try:
                 import datetime
-                utc_time = datetime.datetime.fromisoformat(event_data["investor"]["timestamp_utc"])
-                display_time, tz_display = self.convert_utc_to_display(utc_time)
-                event_data["investor"]["created_at"] = display_time
-                event_data["investor"]["timestamp"] = display_time
-                event_data["investor"]["timezone"] = tz_display
-        except Exception as e:
-            print(f"❌ Error converting notification time: {e}")
+                utc_time = datetime.datetime.fromisoformat(event["investor"]["timestamp_utc"])
+                iso_time, formatted_time, tz_display = self.convert_utc_to_display(utc_time)
+                event["investor"]["created_at"] = iso_time           # ISO for JavaScript
+                event["investor"]["formatted_date"] = formatted_time # Formatted for display
+                event["investor"]["timestamp"] = iso_time            # ISO for JavaScript
+                event["investor"]["timezone"] = tz_display
+            except Exception as e:
+                print(f"❌ Error converting notification time: {e}")
 
-        event_data["admin_timezone"] = self.admin_timezone
-        await self.send(json.dumps(event_data))
+        # Add current total count
+        stats = await self.get_dashboard_stats()
+        event["total_investors"] = stats["total_investors"]
+        event["admin_timezone"] = self.admin_timezone
+        
+        await self.send(json.dumps(event))
 
     @database_sync_to_async
     def get_dashboard_stats(self):
@@ -86,7 +101,7 @@ class AdminDashboardConsumer(AsyncWebsocketConsumer):
         investors = InvestorProfile.objects.select_related("user").order_by("-created_at")[:limit]
         result = []
         for inv in investors:
-            display_time, tz_display = self.convert_utc_to_display(inv.created_at)
+            iso_time, formatted_time, tz_display = self.convert_utc_to_display(inv.created_at)
             result.append({
                 "id": inv.id,
                 "name": inv.user.get_full_name() or inv.user.email.split("@")[0],
@@ -95,8 +110,9 @@ class AdminDashboardConsumer(AsyncWebsocketConsumer):
                 "budget": inv.get_budget_display(),
                 "status": inv.get_status_display(),
                 "status_raw": inv.status,
-                "created_at": display_time,
-                "timestamp": display_time,
+                "created_at": iso_time,           # ISO format for JavaScript
+                "formatted_date": formatted_time, # Formatted date for display
+                "timestamp": iso_time,            # ISO format
                 "timezone": tz_display,
                 "profile_url": f"/admin/accounts/investorprofile/{inv.id}/change/"
             })
@@ -106,8 +122,16 @@ class AdminDashboardConsumer(AsyncWebsocketConsumer):
         try:
             tz = pytz.timezone(self.admin_timezone)
             local_time = utc_time.astimezone(tz)
+            
+            # 1. ISO format for JavaScript parsing
+            iso_time = local_time.isoformat()
+            
+            # 2. Formatted for display
             formatted_time = local_time.strftime("%d/%m/%Y %H:%M")
+            
             tz_name = self.admin_timezone.split("/")[-1].replace("_", " ")
-            return formatted_time, tz_name
+            return iso_time, formatted_time, tz_name
         except Exception:
-            return utc_time.strftime("%d/%m/%Y %H:%M"), "UTC"
+            iso_time = utc_time.isoformat()
+            formatted_time = utc_time.strftime("%d/%m/%Y %H:%M")
+            return iso_time, formatted_time, "UTC"

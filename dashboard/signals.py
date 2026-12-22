@@ -12,6 +12,9 @@ def notify_admin_new_investor(sender, instance, created, **kwargs):
     if created:
         channel_layer = get_channel_layer()
         
+        # Get total count
+        total_investors = InvestorProfile.objects.count()
+        
         notification_data = {
             'type': 'new_investor_notification',
             'event': 'new_investor',
@@ -22,12 +25,12 @@ def notify_admin_new_investor(sender, instance, created, **kwargs):
                 'country': instance.country,
                 'budget': instance.get_budget_display(),
                 'status': instance.get_status_display(),
-                'status_raw': instance.status,  # for CSS badge
-                'timestamp_utc': instance.created_at.isoformat(),
+                'status_raw': instance.status,
+                'timestamp_utc': instance.created_at.isoformat(),  # UTC time
                 'profile_url': f'/admin/accounts/investorprofile/{instance.id}/change/'
             },
             'message': f'Nouvel investisseur: {instance.user.get_full_name() or instance.user.email}',
-            'total_investors': InvestorProfile.objects.count(),
+            'total_investors': total_investors,
             'server_timezone': 'UTC'
         }
         
@@ -35,4 +38,4 @@ def notify_admin_new_investor(sender, instance, created, **kwargs):
             'admin_dashboard',
             notification_data
         )
-        print(f"📢 Notification sent (UTC): {notification_data['investor']['name']}")
+        print(f"📢 Notification sent: {notification_data['investor']['name']}")

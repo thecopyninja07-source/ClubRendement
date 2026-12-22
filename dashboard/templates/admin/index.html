@@ -84,6 +84,58 @@
         box-shadow: 0 8px 20px rgba(227, 6, 19, 0.45);
     }
     
+    /* New: ACCOUNTS ADMIN BUTTON */
+    .cr-accounts-admin-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #2C3E50;
+        color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        border: 2px solid #3498DB;
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.25s ease;
+        white-space: nowrap;
+    }
+    
+    .cr-accounts-admin-btn:hover {
+        background: #1A252F;
+        color: #3498DB;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.45);
+    }
+    
+    /* New: BLOG ADMIN BUTTON */
+    .cr-blog-admin-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #27AE60;
+        color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        border: 2px solid #2ECC71;
+        box-shadow: 0 4px 12px rgba(46, 204, 113, 0.35);
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.25s ease;
+        white-space: nowrap;
+    }
+    
+    .cr-blog-admin-btn:hover {
+        background: #1E8449;
+        color: #2ECC71;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.45);
+    }
+    
     .cr-counter-dot {
         width: 10px;
         height: 10px;
@@ -349,12 +401,17 @@
         .cr-widget-controls {
             justify-content: space-between;
             margin-top: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
         
         .cr-dashboard-counter,
+        .cr-accounts-admin-btn,
+        .cr-blog-admin-btn,
         .cr-create-post-btn {
             flex: 1;
             justify-content: center;
+            min-width: 150px;
         }
     }
 </style>
@@ -363,14 +420,14 @@
 {% block content %}
 <!-- Widget principal -->
 <div class="cr-admin-widget">
-    <!-- Header avec titre, compteur et bouton alignés -->
+    <!-- Header avec titre, compteur et boutons alignés -->
     <div class="cr-widget-header">
         <!-- Titre à gauche -->
         <div class="cr-widget-title">
             📊 Dashboard Club Rendement+
         </div>
         
-        <!-- Contrôles à droite (compteur + bouton) -->
+        <!-- Contrôles à droite (compteur + boutons) -->
         <div class="cr-widget-controls">
             <!-- Compteur d'investisseurs -->
             <div class="cr-dashboard-counter">
@@ -378,6 +435,18 @@
                 <div class="cr-counter-number" id="dashboard-counter-number">0</div>
                 <div class="cr-counter-label">Investisseurs</div>
             </div>
+            
+            <!-- Blog Admin Button -->
+            <a href="/admin/blog/" class="cr-blog-admin-btn">
+                <i class="fas fa-newspaper"></i>
+                Blog Admin
+            </a>
+            
+            <!-- Accounts Admin Button -->
+            <a href="/admin/accounts/" class="cr-accounts-admin-btn">
+                <i class="fas fa-users"></i>
+                Accounts
+            </a>
             
             <!-- Bouton Create Post -->
             <a href="/admin/blog/article/add/" class="cr-create-post-btn">
@@ -417,36 +486,258 @@
 <script>
 let investorsData = [];
 let totalInvestors = 0;
+let isWebSocketConnected = false;
+let notificationAudio = null;
+let soundEnabled = false;
 
 const adminTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const ws = new WebSocket('ws://' + window.location.host + '/ws/admin/dashboard/');
+let ws = null;
 
-// Fonction pour formater la date
-function formatDate(dateString) {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffMs = now - date;
-    const diffMins = Math.floor(diffMs / 60000);
+// Create a simple notification sound using Web Audio API (works best)
+function createNotificationSound() {
+    try {
+        // Try to create audio context
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            const audioContext = new AudioContext();
+            
+            // Create sound function
+            return function playSound() {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Double beep for notification
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.2);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.2);
+                
+                // Second beep
+                setTimeout(() => {
+                    const oscillator2 = audioContext.createOscillator();
+                    const gainNode2 = audioContext.createGain();
+                    
+                    oscillator2.connect(gainNode2);
+                    gainNode2.connect(audioContext.destination);
+                    
+                    oscillator2.frequency.setValueAtTime(1000, audioContext.currentTime);
+                    oscillator2.type = 'sine';
+                    
+                    gainNode2.gain.setValueAtTime(0.15, audioContext.currentTime);
+                    gainNode2.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.15);
+                    
+                    oscillator2.start(audioContext.currentTime);
+                    oscillator2.stop(audioContext.currentTime + 0.15);
+                }, 150);
+            };
+        }
+    } catch (e) {
+        console.log('Web Audio API not available:', e);
+    }
     
-    if (diffMins < 1) {
-        return "À l'instant";
-    } else if (diffMins < 60) {
-        return `Il y a ${diffMins} min`;
-    } else if (diffMins < 1440) {
-        const hours = Math.floor(diffMins / 60);
-        return `Il y a ${hours} h`;
-    } else {
-        return date.toLocaleDateString('fr-FR', {
-            day: 'numeric',
-            month: 'short',
-            hour: '2-digit',
-            minute: '2-digit'
-        });
+    // Fallback: Create HTML5 audio element
+    try {
+        const audio = new Audio();
+        
+        // Create a simple beep sound using Base64 (no external file needed)
+        // This is a short beep sound encoded in Base64
+        audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==';
+        audio.volume = 0.3;
+        
+        return function playSound() {
+            audio.currentTime = 0;
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log('Audio play failed:', error);
+                });
+            }
+        };
+    } catch (e) {
+        console.log('HTML5 Audio not available:', e);
+        return function playSound() {
+            console.log('No audio available');
+        };
     }
 }
 
-// Fonction pour afficher les notifications simplifiées
+// Initialize sound system
+let playNotificationSound = createNotificationSound();
+
+// Enable sound on user interaction
+function enableSound() {
+    if (!soundEnabled) {
+        soundEnabled = true;
+        console.log('🔊 Sound enabled');
+        
+        // Play a test sound to verify
+        try {
+            playNotificationSound();
+        } catch (e) {
+            console.log('Test sound failed:', e);
+        }
+        
+        // Hide enable button if it exists
+        const enableBtn = document.getElementById('enable-sound-btn');
+        if (enableBtn) {
+            enableBtn.style.display = 'none';
+        }
+    }
+}
+
+// Fonction pour formater la date relative
+function formatDate(isoDateString) {
+    if (!isoDateString) return "À l'instant";
+    
+    try {
+        const date = new Date(isoDateString);
+        
+        if (isNaN(date.getTime())) {
+            return "À l'instant";
+        }
+        
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        
+        if (diffMins < 1) {
+            return "À l'instant";
+        } else if (diffMins < 60) {
+            return `Il y a ${diffMins} min`;
+        } else if (diffHours < 24) {
+            return `Il y a ${diffHours} h`;
+        } else if (diffDays === 1) {
+            return "Hier";
+        } else if (diffDays < 7) {
+            return `Il y a ${diffDays} jours`;
+        } else {
+            return date.toLocaleDateString('fr-FR', {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+    } catch (e) {
+        console.log('Error parsing date:', isoDateString, e);
+        return "À l'instant";
+    }
+}
+
+// Initialize WebSocket connection
+function initWebSocket() {
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${protocol}//${window.location.host}/ws/admin/dashboard/`;
+    
+    ws = new WebSocket(wsUrl);
+
+    ws.onopen = () => {
+        console.log('✅ WebSocket connecté');
+        isWebSocketConnected = true;
+        
+        // Set admin's timezone first
+        ws.send(JSON.stringify({ 
+            type: 'set_timezone', 
+            timezone: adminTimezone
+        }));
+    };
+
+    ws.onerror = (error) => {
+        console.error('❌ Erreur WebSocket:', error);
+        isWebSocketConnected = false;
+    };
+
+    ws.onclose = () => {
+        console.log('⚠️ WebSocket déconnecté');
+        isWebSocketConnected = false;
+        
+        // Reconnect after 3 seconds
+        setTimeout(() => {
+            console.log('🔄 Tentative de reconnexion...');
+            initWebSocket();
+        }, 3000);
+    };
+
+    ws.onmessage = (event) => {
+        try {
+            const data = JSON.parse(event.data);
+            console.log('📥 Received:', data.type);
+            
+            switch(data.type) {
+                case 'timezone_updated':
+                    // Timezone set, now request initial data
+                    ws.send(JSON.stringify({ type: 'get_initial_data' }));
+                    break;
+                    
+                case 'initial_data':
+                    investorsData = data.recent_investors || [];
+                    totalInvestors = data.stats?.total_investors || data.total_investors || 0;
+                    updateInvestorsTable(investorsData);
+                    updateDashboardCounter();
+                    break;
+                    
+                case 'new_investor_notification':
+                    console.log('🎯 New investor notification received');
+                    
+                    // Update total from server
+                    if (data.total_investors !== undefined) {
+                        totalInvestors = data.total_investors;
+                    }
+                    
+                    // Add new investor to beginning of list
+                    if (data.investor) {
+                        investorsData.unshift(data.investor);
+                        updateInvestorsTable(investorsData);
+                        showNewInvestorNotification(data.investor);
+                        
+                        // Play notification sound if enabled
+                        if (soundEnabled) {
+                            console.log('🔊 Playing notification sound');
+                            playNotificationSound();
+                        } else {
+                            console.log('🔇 Sound not enabled yet');
+                        }
+                    }
+                    
+                    updateDashboardCounter();
+                    break;
+                    
+                case 'stats_update':
+                    if (data.total_investors !== undefined) {
+                        totalInvestors = data.total_investors;
+                        updateDashboardCounter();
+                    }
+                    break;
+                    
+                case 'error':
+                    console.error('Server error:', data.message);
+                    break;
+            }
+            
+        } catch (error) {
+            console.error('❌ Erreur parsing JSON:', error);
+        }
+    };
+}
+
+// Fonction pour afficher les notifications d'investisseurs
 function showNewInvestorNotification(investor) {
+    console.log('📢 Showing notification popup');
+    
     const container = document.getElementById('cr-notification-container');
     
     // Limiter à 3 notifications maximum
@@ -460,21 +751,34 @@ function showNewInvestorNotification(investor) {
         <div class="cr-notification-header">
             <div class="cr-notification-icon">👤</div>
             <div class="cr-notification-title">NOUVEL INVESTISSEUR</div>
-            <div class="cr-notification-time">${formatDate(investor.timestamp || investor.created_at || new Date())}</div>
+            <div class="cr-notification-time">${formatDate(investor.created_at)}</div>
             <button class="cr-notification-close">&times;</button>
         </div>
         <div class="cr-notification-content">
             <div class="cr-investor-name">${investor.name || 'Investisseur'}</div>
             <div class="cr-investor-budget">💰 Budget: ${investor.budget || 'Non spécifié'}</div>
-            <div class="cr-investor-date">Inscrit: ${investor.created_at ? formatDate(investor.created_at) : "Aujourd'hui"}</div>
+            <div class="cr-investor-date">Inscrit: ${investor.formatted_date || formatDate(investor.created_at)}</div>
+            ${soundEnabled ? 
+                '<div style="margin-top: 5px; font-size: 11px; color: #4CAF50;"><small>🔔 Notification sonore activée</small></div>' : 
+                '<div style="margin-top: 5px; font-size: 11px; color: #FF9800;"><small>🔇 Cliquez pour activer le son</small></div>'
+            }
         </div>
     `;
     
-    // Insérer au début
     container.insertBefore(notification, container.firstChild);
     
+    // Click on notification to enable sound
+    notification.addEventListener('click', function(e) {
+        if (!soundEnabled && !e.target.classList.contains('cr-notification-close')) {
+            enableSound();
+            this.querySelector('.cr-notification-content').innerHTML += 
+                '<div style="margin-top: 5px; font-size: 11px; color: #4CAF50;"><small>✅ Son activé!</small></div>';
+        }
+    });
+    
     // Fermer la notification
-    notification.querySelector('.cr-notification-close').addEventListener('click', () => {
+    notification.querySelector('.cr-notification-close').addEventListener('click', (e) => {
+        e.stopPropagation();
         notification.remove();
     });
     
@@ -484,9 +788,6 @@ function showNewInvestorNotification(investor) {
             notification.remove();
         }
     }, 8000);
-    
-    // Animation d'entrée
-    notification.style.animation = 'crSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
 }
 
 // Mettre à jour le compteur du dashboard
@@ -508,7 +809,7 @@ function updateDashboardCounter() {
             counterElement.style.color = '#FFFFFF';
         }, 500);
         
-        // Animer le point vert aussi
+        // Animer le point vert
         const dot = document.querySelector('.cr-counter-dot');
         if (dot) {
             dot.style.animation = 'pulseDot 0.5s 3';
@@ -516,87 +817,7 @@ function updateDashboardCounter() {
     }
 }
 
-ws.onopen = () => {
-    console.log('WebSocket connecté');
-    ws.send(JSON.stringify({ 
-        type: 'set_timezone', 
-        timezone: adminTimezone,
-        action: 'get_stats'
-    }));
-    
-    // Montrer notification de connexion
-    const notification = document.createElement('div');
-    notification.className = 'cr-notification-toast';
-    notification.innerHTML = `
-        <div class="cr-notification-header">
-            <div class="cr-notification-icon">🔗</div>
-            <div class="cr-notification-title">CONNECTÉ</div>
-            <div class="cr-notification-time">Maintenant</div>
-            <button class="cr-notification-close">&times;</button>
-        </div>
-        <div class="cr-notification-content">
-            <div style="color: #4CAF50; font-size: 14px;">Dashboard connecté en temps réel</div>
-        </div>
-    `;
-    document.getElementById('cr-notification-container').appendChild(notification);
-    
-    // Fermer auto
-    setTimeout(() => notification.remove(), 3000);
-};
-
-ws.onerror = (error) => {
-    console.error('Erreur WebSocket:', error);
-};
-
-ws.onclose = () => {
-    console.log('WebSocket déconnecté');
-    // Tentative de reconnexion
-    setTimeout(() => {
-        location.reload();
-    }, 5000);
-};
-
-ws.onmessage = (event) => {
-    try {
-        const data = JSON.parse(event.data);
-        
-        if (data.type === 'initial_data') {
-            investorsData = data.recent_investors || [];
-            totalInvestors = investorsData.length;
-            updateInvestorsTable(investorsData);
-            updateDashboardCounter();
-        }
-        
-        if (data.type === 'new_investor_notification') {
-            // Ajouter au début de la liste
-            investorsData.unshift(data.investor);
-            
-            // Mettre à jour le compteur
-            totalInvestors += 1;
-            updateDashboardCounter();
-            
-            // Mettre à jour le tableau
-            addInvestorToTable(data.investor);
-            
-            // Afficher notification
-            showNewInvestorNotification(data.investor);
-            
-            // Jouer un son subtil
-            playNotificationSound();
-        }
-        
-        if (data.type === 'stats_update') {
-            if (data.total_investors !== undefined) {
-                totalInvestors = data.total_investors;
-                updateDashboardCounter();
-            }
-        }
-        
-    } catch (error) {
-        console.error('Erreur parsing JSON:', error);
-    }
-};
-
+// Mettre à jour le tableau des investisseurs
 function updateInvestorsTable(investors) {
     const tbody = document.getElementById('cr-investors-tbody');
     
@@ -621,6 +842,8 @@ function updateInvestorsTable(investors) {
     investors.forEach((investor, index) => {
         // Highlight les 3 derniers investisseurs
         const isNew = index < 3 ? 'new-row' : '';
+        const isToday = new Date(investor.created_at).toDateString() === new Date().toDateString();
+        
         html += `
         <tr id="investor-${investor.id}" class="${isNew}">
             <td>
@@ -638,9 +861,12 @@ function updateInvestorsTable(investors) {
             <td>${investor.country || '-'}</td>
             <td><span class="cr-status-badge ${investor.status_raw || 'profil_recu'}">${investor.status || 'Profil reçu'}</span></td>
             <td>
-                ${investor.created_at ? formatDate(investor.created_at) : '-'}
-                ${new Date(investor.created_at).toDateString() === new Date().toDateString() ? 
-                    '<br><small style="color: #4CAF50;">🟢 Aujourd\'hui</small>' : ''}
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <div>${formatDate(investor.created_at)}</div>
+                    ${isToday ? '<small style="color: #4CAF50;">🟢 Aujourd\'hui</small>' : ''}
+                    <small style="color: #888; font-size: 11px;">${investor.formatted_date || ''}</small>
+                    <small style="color: #666; font-size: 10px;">${investor.timezone || ''}</small>
+                </div>
             </td>
             <td>
                 ${investor.profile_url ? 
@@ -653,87 +879,79 @@ function updateInvestorsTable(investors) {
     tbody.innerHTML = html;
 }
 
-function addInvestorToTable(investor) {
-    const tbody = document.getElementById('cr-investors-tbody');
+// Initialiser le WebSocket quand la page est chargée
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize WebSocket
+    initWebSocket();
     
-    // Si le tableau affiche "Aucun investisseur", on le vide d'abord
-    if (tbody.children.length === 1 && tbody.children[0].children.length === 1) {
-        tbody.innerHTML = '';
-    }
-    
-    const tr = document.createElement('tr');
-    tr.id = `investor-${investor.id}`;
-    tr.className = 'new-row';
-    tr.innerHTML = `
-        <td>
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 40px; height: 40px; background: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; animation: pulseDot 1s 3;">
-                    ${investor.name ? investor.name.charAt(0).toUpperCase() : 'N'}
-                </div>
-                <div>
-                    <strong>${investor.name}</strong>
-                    <span style="background: #4CAF50; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; margin-left: 5px;">NOUVEAU</span><br>
-                    <small>${investor.email || ''}</small><br>
-                    <small style="color: #4CAF50;">💰 ${investor.budget || 'Budget non spécifié'}</small>
-                </div>
-            </div>
-        </td>
-        <td>${investor.country || '-'}</td>
-        <td><span class="cr-status-badge ${investor.status_raw || 'profil_recu'}">${investor.status || 'Profil reçu'}</span></td>
-        <td>
-            ${formatDate(investor.timestamp || investor.created_at || new Date())}
-            <br><small style="color: #4CAF50;">🟢 Nouveau</small>
-        </td>
-        <td>
-            ${investor.profile_url ? 
-                `<a href="${investor.profile_url}" class="cr-view-link" target="_blank">Voir →</a>` : 
-                '<span style="color: #888; font-size: 12px;">-</span>'
-            }
-        </td>
+    // Add enable sound button
+    const enableSoundBtn = document.createElement('button');
+    enableSoundBtn.id = 'enable-sound-btn';
+    enableSoundBtn.innerHTML = '🔔 Activer les notifications sonores';
+    enableSoundBtn.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #E30613;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        z-index: 10000;
+        font-size: 14px;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(227, 6, 19, 0.4);
+        transition: all 0.3s ease;
+        display: ${soundEnabled ? 'none' : 'block'};
     `;
+    enableSoundBtn.onmouseover = () => {
+        enableSoundBtn.style.transform = 'translateY(-2px)';
+        enableSoundBtn.style.boxShadow = '0 6px 20px rgba(227, 6, 19, 0.5)';
+    };
+    enableSoundBtn.onmouseout = () => {
+        enableSoundBtn.style.transform = 'translateY(0)';
+        enableSoundBtn.style.boxShadow = '0 4px 15px rgba(227, 6, 19, 0.4)';
+    };
+    enableSoundBtn.onclick = function() {
+        enableSound();
+        this.innerHTML = '✅ Sons activés!';
+        this.style.background = '#4CAF50';
+        setTimeout(() => {
+            this.style.display = 'none';
+        }, 2000);
+    };
     
-    tbody.insertBefore(tr, tbody.firstChild);
+    document.body.appendChild(enableSoundBtn);
     
-    // Limiter à 10 entrées maximum
-    while (tbody.children.length > 10) {
-        tbody.removeChild(tbody.lastChild);
-    }
+    // Enable sound on any click in the document (except the button itself)
+    document.addEventListener('click', function(e) {
+        if (e.target.id !== 'enable-sound-btn' && !soundEnabled) {
+            enableSound();
+            const btn = document.getElementById('enable-sound-btn');
+            if (btn) {
+                btn.style.display = 'none';
+            }
+        }
+    }, { once: true });
     
-    // Supprimer la classe "new-row" après 3 secondes
-    setTimeout(() => {
-        tr.classList.remove('new-row');
-        tr.querySelector('div[style*="background: #4CAF50"]').style.background = '#E30613';
-    }, 3000);
-}
-
-// Son de notification subtil
-function playNotificationSound() {
-    try {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        const oscillator = audioContext.createOscillator();
-        const gainNode = audioContext.createGain();
-        
-        oscillator.connect(gainNode);
-        gainNode.connect(audioContext.destination);
-        
-        oscillator.frequency.value = 1000;
-        oscillator.type = 'sine';
-        
-        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
-        
-        oscillator.start(audioContext.currentTime);
-        oscillator.stop(audioContext.currentTime + 0.3);
-    } catch (e) {
-        // Audio non supporté, pas d'erreur
-    }
-}
-
-// Demander des stats périodiquement
-setInterval(() => {
-    if (ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ type: 'get_stats' }));
-    }
-}, 30000); // Toutes les 30 secondes
+    // Enable sound on keypress
+    document.addEventListener('keydown', function() {
+        if (!soundEnabled) {
+            enableSound();
+            const btn = document.getElementById('enable-sound-btn');
+            if (btn) {
+                btn.style.display = 'none';
+            }
+        }
+    }, { once: true });
+    
+    // Demander des stats périodiquement
+    setInterval(() => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: 'get_stats' }));
+        }
+    }, 30000);
+});
 </script>
 {% endblock %}
