@@ -10,18 +10,41 @@ This project was built as my end-of-studies project (PFE, *Projet de Fin d'Étud
 
 ## Table of contents
 
-1. [Features](#features)
-2. [Tech stack](#tech-stack)
-3. [Project structure](#project-structure)
-4. [Requirements](#requirements)
-5. [Run it locally](#run-it-locally)
-6. [Environment variables](#environment-variables)
-7. [Pages and URLs](#pages-and-urls)
-8. [Admin dashboard](#admin-dashboard)
-9. [Tailwind CSS (optional)](#tailwind-css-optional)
-10. [Troubleshooting](#troubleshooting)
-11. [Known limits and next steps](#known-limits-and-next-steps)
-12. [Author](#author)
+1. [Screenshots](#screenshots)
+2. [Features](#features)
+3. [Tech stack](#tech-stack)
+4. [Project structure](#project-structure)
+5. [Requirements](#requirements)
+6. [Run it locally](#run-it-locally)
+7. [Environment variables](#environment-variables)
+8. [Pages and URLs](#pages-and-urls)
+9. [Admin dashboard](#admin-dashboard)
+10. [Tailwind CSS (optional)](#tailwind-css-optional)
+11. [Troubleshooting](#troubleshooting)
+12. [Known limits and next steps](#known-limits-and-next-steps)
+13. [Author](#author)
+
+---
+
+## Screenshots
+
+These screenshots come from the local development server. They use demo data, not real investor data.
+
+### Home page
+
+![Home page with hero and key figures](docs/screenshots/01-home.png)
+
+### Investor sign-up form
+
+![Investor registration form](docs/screenshots/02-register.png)
+
+### Real-time admin dashboard
+
+![Admin dashboard with live investor counter, table and quick actions](docs/screenshots/03-admin-dashboard.png)
+
+### Journal (blog)
+
+![Journal page with latest articles and guides](docs/screenshots/04-journal.png)
 
 ---
 
@@ -289,10 +312,13 @@ If npm is not on your PATH, set `NPM_BIN_PATH` in your `.env` file.
 - Calendly is integrated by link only. A real webhook that confirms appointments is not done yet.
 - The Calendly account name is set in `accounts/views.py` (`calendly_base_url`). Change it to your
   own Calendly link before any real use.
-- The channel layer is in-memory. For production, use Redis and run Daphne/Gunicorn behind a
+- The channel layer is in-memory. For production, use Redis and run Daphne behind a
   reverse proxy.
 - `DEBUG=True` and the default key are for local work only. Set them from `.env` before deploying.
 - The calendar/meeting management system was left unfinished (see the commit history).
+- The home page videos are in `media/videos/` and are not tracked in git (`media/` is ignored).
+  Add your own video files there to see the video section on the home page.
+- The screenshots in this README use demo data, not real investor data.
 - No automated test suite yet. `accounts/tests.py` and `dashboard/tests.py` are empty.
 
 ---
