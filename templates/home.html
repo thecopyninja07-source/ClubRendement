@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Club Rendement+ - Débloque ton esprit. Bâtis ton patrimoine.{% endblock %}
 
@@ -70,13 +71,41 @@
                 
                 <!-- Problem Cards -->
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {% for problem in problems %}
                     <div class="bg-cr-gray/20 p-6 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
                         <div class="text-3xl mb-4">🚧</div>
-                        <h3 class="text-xl font-semibold mb-3">{{ problem.title }}</h3>
-                        <p class="text-cr-gray">{{ problem.description }}</p>
+                        <h3 class="text-xl font-semibold mb-3">Je ne sais pas par où commencer</h3>
+                        <p class="text-cr-gray">Trop d'informations contradictoires, absence de feuille de route claire.</p>
                     </div>
-                    {% endfor %}
+                    
+                    <div class="bg-cr-gray/20 p-6 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                        <div class="text-3xl mb-4">😰</div>
+                        <h3 class="text-xl font-semibold mb-3">J'ai peur de me tromper</h3>
+                        <p class="text-cr-gray">Un mauvais investissement peut signifier des années d'économies perdues.</p>
+                    </div>
+                    
+                    <div class="bg-cr-gray/20 p-6 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                        <div class="text-3xl mb-4">🤔</div>
+                        <h3 class="text-xl font-semibold mb-3">Je ne sais pas qui écouter</h3>
+                        <p class="text-cr-gray">Conseillers peu qualifiés, promoteurs douteux, informations biaisées.</p>
+                    </div>
+                    
+                    <div class="bg-cr-gray/20 p-6 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                        <div class="text-3xl mb-4">📋</div>
+                        <h3 class="text-xl font-semibold mb-3">La complexité administrative</h3>
+                        <p class="text-cr-gray">Procédures opaques, paperasse interminable, risques juridiques.</p>
+                    </div>
+                    
+                    <div class="bg-cr-gray/20 p-6 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                        <div class="text-3xl mb-4">⏰</div>
+                        <h3 class="text-xl font-semibold mb-3">Le manque de temps</h3>
+                        <p class="text-cr-gray">Entre le travail et la famille, pas le temps de faire les recherches.</p>
+                    </div>
+                    
+                    <div class="bg-cr-gray/20 p-6 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                        <div class="text-3xl mb-4">🎯</div>
+                        <h3 class="text-xl font-semibold mb-3">La solution existe</h3>
+                        <p class="text-cr-gray">Notre méthode vous guide pas à pas vers l'investissement immobilier réussi.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -101,35 +130,98 @@
                     <!-- Timeline line -->
                     <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-cr-red/30"></div>
                     
-                    {% for step in steps %}
-                    <div class="relative mb-12 md:mb-20 {% if forloop.counter|divisibleby:2 %}md:text-left{% else %}md:text-right{% endif %}">
-                        <div class="md:w-1/2 {% if forloop.counter|divisibleby:2 %}md:ml-auto md:pl-12{% else %}md:pr-12{% endif %}">
+                    <!-- Step 1 -->
+                    <div class="relative mb-12 md:mb-20 md:text-right">
+                        <div class="md:w-1/2 md:pr-12">
                             <div class="bg-cr-dark p-8 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
                                 <div class="flex items-center mb-4">
                                     <div class="w-12 h-12 bg-cr-red rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
-                                        {{ forloop.counter }}
+                                        1
                                     </div>
-                                    <h3 class="text-2xl font-semibold">{{ step.title }}</h3>
+                                    <h3 class="text-2xl font-semibold">Diagnostic</h3>
                                 </div>
-                                <p class="text-cr-gray">{{ step.description }}</p>
+                                <p class="text-cr-gray">Analyse approfondie de votre profil investisseur, objectifs et contraintes.</p>
                                 <ul class="mt-4 space-y-2">
-                                    {% for item in step.items %}
                                     <li class="flex items-start">
                                         <span class="text-cr-red mr-2">✓</span>
-                                        <span>{{ item }}</span>
+                                        <span>Questionnaire détaillé de 45 min</span>
                                     </li>
-                                    {% endfor %}
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Analyse financière complète</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Définition des objectifs SMART</span>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-                    {% endfor %}
+                    
+                    <!-- Step 2 -->
+                    <div class="relative mb-12 md:mb-20 md:text-left">
+                        <div class="md:w-1/2 md:ml-auto md:pl-12">
+                            <div class="bg-cr-dark p-8 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-cr-red rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                        2
+                                    </div>
+                                    <h3 class="text-2xl font-semibold">Analyse</h3>
+                                </div>
+                                <p class="text-cr-gray">Recherche et sélection des meilleures opportunités sur le marché.</p>
+                                <ul class="mt-4 space-y-2">
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Veille marché en temps réel</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Due diligence technique et juridique</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Négociation avec les promoteurs</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="relative mb-12 md:mb-20 md:text-right">
+                        <div class="md:w-1/2 md:pr-12">
+                            <div class="bg-cr-dark p-8 rounded-xl border border-cr-gray/30 hover:border-cr-red/50 transition-all">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-cr-red rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                        3
+                                    </div>
+                                    <h3 class="text-2xl font-semibold">Action</h3>
+                                </div>
+                                <p class="text-cr-gray">Accompagnement jusqu'à la signature et au-delà pour sécuriser votre investissement.</p>
+                                <ul class="mt-4 space-y-2">
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Signature des actes notariés</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Suivi gestion locative</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-cr-red mr-2">✓</span>
+                                        <span>Optimisation fiscale et patrimoniale</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Journal Preview (Page 10 from your PDF) -->
+    <!-- Journal Preview (Page 10 from your PDF) - UPDATED WITH REAL ARTICLES -->
     <section id="journal" class="py-20 bg-cr-dark">
         <div class="container mx-auto px-4">
             <div class="max-w-6xl mx-auto">
@@ -143,21 +235,40 @@
                     </p>
                 </div>
                 
-                <!-- Articles Grid -->
+                <!-- Articles Grid - UPDATED TO SHOW REAL ARTICLES -->
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {% for article in articles %}
                     <article class="bg-cr-gray/10 rounded-xl overflow-hidden border border-cr-gray/20 hover:border-cr-red/50 transition-all group">
-                        <div class="h-48 bg-gradient-to-r from-cr-gray to-cr-dark"></div>
+                        {% if article.cover %}
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('{{ article.cover.url }}');"></div>
+                        {% else %}
+                        <div class="h-48 bg-gradient-to-r from-cr-gray to-cr-dark flex items-center justify-center">
+                            <span class="text-4xl text-cr-gray/50">📄</span>
+                        </div>
+                        {% endif %}
+                        
                         <div class="p-6">
                             <div class="text-sm text-cr-gray mb-2">{{ article.date }}</div>
                             <h3 class="text-xl font-semibold mb-3 group-hover:text-cr-red transition-all">{{ article.title }}</h3>
-                            <p class="text-cr-gray mb-4">{{ article.excerpt }}</p>
-                            <a href="#" class="text-cr-red font-semibold hover:text-red-400 transition-all flex items-center">
+                            <p class="text-cr-gray mb-4">{{ article.excerpt|truncatechars:100 }}</p>
+                            <a href="{{ article.get_absolute_url }}" class="text-cr-red font-semibold hover:text-red-400 transition-all flex items-center">
                                 Lire l'article
                                 <span class="ml-2 group-hover:translate-x-2 transition-transform">→</span>
                             </a>
                         </div>
                     </article>
+                    {% empty %}
+                    <!-- Fallback if no articles -->
+                    <div class="col-span-3 text-center py-12">
+                        <div class="inline-block p-8 bg-cr-gray/10 rounded-xl">
+                            <span class="text-4xl text-cr-gray mb-4 block">📰</span>
+                            <p class="text-cr-gray text-lg">Aucun article publié pour le moment.</p>
+                            <p class="text-cr-gray/70 mt-2">Le premier article sera publié très prochainement.</p>
+                            <a href="/journal" class="text-cr-red hover:text-red-400 mt-4 inline-block font-semibold">
+                                Visiter le Journal →
+                            </a>
+                        </div>
+                    </div>
                     {% endfor %}
                 </div>
                 
@@ -167,6 +278,309 @@
                         <span class="ml-2">→</span>
                     </a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section with Videos - IMPROVED PLAY BUTTON -->
+    <section id="temoignages" class="py-20 bg-cr-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    <span class="text-cr-white">Ils ont </span>
+                    <span class="text-cr-red">sauté le pas</span>
+                </h2>
+                <p class="text-xl text-cr-gray max-w-3xl mx-auto">
+                    Découvrez les témoignages vidéo de nos investisseurs.
+                </p>
+            </div>
+            
+            <!-- Video Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Video 1 -->
+                <div class="bg-cr-dark rounded-xl overflow-hidden border border-cr-gray/30 group">
+                    <div class="relative pt-[56.25%]">
+                        <!-- Video with proper controls -->
+                        <video 
+                            id="video1"
+                            controls 
+                            class="absolute top-0 left-0 w-full h-full object-cover rounded-t-xl"
+                            preload="metadata">
+                            <source src="/media/videos/1.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture vidéo.
+                        </video>
+                        
+                        <!-- Custom play button - IMPROVED DESIGN -->
+                        <div id="playButton1" class="absolute inset-0 flex items-center justify-center transition-all duration-300 bg-black/40 opacity-100 group-hover:bg-black/50 cursor-pointer play-button-container"
+                            onclick="togglePlayPause('video1', 'playButton1')">
+                            <div class="relative">
+                                <!-- Outer circle -->
+                                <div class="w-20 h-20 bg-cr-red/90 hover:bg-cr-red rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-cr-red/30">
+                                    <!-- Play icon -->
+                                    <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    <!-- Pulsing animation ring -->
+                                    <div class="absolute inset-0 rounded-full border-4 border-cr-red/30 animate-ping"></div>
+                                </div>
+                                <!-- Glow effect -->
+                                <div class="absolute -inset-4 bg-cr-red/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Fayçal, 34 ans</h3>
+                        <p class="text-cr-gray mb-3">Ingénieur, premier investissement réussi</p>
+                        <p class="text-cr-gray text-sm italic">"Je pensais que ce n'était pas pour moi..."</p>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="bg-cr-dark rounded-xl overflow-hidden border border-cr-gray/30 group">
+                    <div class="relative pt-[56.25%]">
+                        <video 
+                            id="video2"
+                            controls 
+                            class="absolute top-0 left-0 w-full h-full object-cover rounded-t-xl"
+                            preload="metadata">
+                            <source src="/media/videos/2.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture vidéo.
+                        </video>
+                        
+                        <div id="playButton2" class="absolute inset-0 flex items-center justify-center transition-all duration-300 bg-black/40 opacity-100 group-hover:bg-black/50 cursor-pointer play-button-container"
+                            onclick="togglePlayPause('video2', 'playButton2')">
+                            <div class="relative">
+                                <div class="w-20 h-20 bg-cr-red/90 hover:bg-cr-red rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-cr-red/30">
+                                    <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    <div class="absolute inset-0 rounded-full border-4 border-cr-red/30 animate-ping"></div>
+                                </div>
+                                <div class="absolute -inset-4 bg-cr-red/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Sarah, 42 ans</h3>
+                        <p class="text-cr-gray mb-3">Cadre, 3 investissements réalisés</p>
+                        <p class="text-cr-gray text-sm italic">"Grâce au Club, j'ai triplé mes rendements..."</p>
+                    </div>
+                </div>
+                
+                <!-- Video 3 -->
+                <div class="bg-cr-dark rounded-xl overflow-hidden border border-cr-gray/30 group">
+                    <div class="relative pt-[56.25%]">
+                        <video 
+                            id="video3"
+                            controls 
+                            class="absolute top-0 left-0 w-full h-full object-cover rounded-t-xl"
+                            preload="metadata">
+                            <source src="/media/videos/3.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture vidéo.
+                        </video>
+                        
+                        <div id="playButton3" class="absolute inset-0 flex items-center justify-center transition-all duration-300 bg-black/40 opacity-100 group-hover:bg-black/50 cursor-pointer play-button-container"
+                            onclick="togglePlayPause('video3', 'playButton3')">
+                            <div class="relative">
+                                <div class="w-20 h-20 bg-cr-red/90 hover:bg-cr-red rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-cr-red/30">
+                                    <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    <div class="absolute inset-0 rounded-full border-4 border-cr-red/30 animate-ping"></div>
+                                </div>
+                                <div class="absolute -inset-4 bg-cr-red/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Karim, 38 ans</h3>
+                        <p class="text-cr-gray mb-3">Entrepreneur, investisseur confirmé</p>
+                        <p class="text-cr-gray text-sm italic">"L'accompagnement m'a évité des erreurs coûteuses..."</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- JavaScript to control videos -->
+    <script>
+    function togglePlayPause(videoId, buttonId) {
+        const video = document.getElementById(videoId);
+        const button = document.getElementById(buttonId);
+        
+        if (video.paused) {
+            video.play();
+            button.style.opacity = '0';
+            button.style.pointerEvents = 'none';
+        } else {
+            video.pause();
+            button.style.opacity = '1';
+            button.style.pointerEvents = 'auto';
+        }
+    }
+
+    // Hide play button when video starts, show when paused
+    document.addEventListener('DOMContentLoaded', function() {
+        // For each video
+        for (let i = 1; i <= 3; i++) {
+            const video = document.getElementById(`video${i}`);
+            const button = document.getElementById(`playButton${i}`);
+            
+            if (video && button) {
+                video.addEventListener('play', function() {
+                    button.style.opacity = '0';
+                    button.style.pointerEvents = 'none';
+                });
+                
+                video.addEventListener('pause', function() {
+                    button.style.opacity = '1';
+                    button.style.pointerEvents = 'auto';
+                });
+                
+                // Hide button initially if video is playing
+                if (!video.paused) {
+                    button.style.opacity = '0';
+                    button.style.pointerEvents = 'none';
+                }
+            }
+        }
+    });
+
+    // Add CSS for better play button animation
+    const style = document.createElement('style');
+    style.textContent = `
+        .play-button-container {
+            transition: opacity 0.3s, background-color 0.3s;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(227, 6, 19, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(227, 6, 19, 0); }
+        }
+        
+        .play-button-container:hover > div > div:first-child {
+            animation: pulse-glow 1.5s infinite;
+        }
+    `;
+    document.head.appendChild(style);
+    </script>
+
+    <!-- Community Section - WITH STYLED DESCRIPTIONS -->
+    <section id="communaute" class="py-20 bg-cr-dark">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                <span class="text-cr-white">Une communauté </span>
+                <span class="text-cr-red">d'experts</span>
+            </h2>
+            
+            <!-- Added experience line -->
+            <p class="text-xl text-cr-red font-semibold mb-4">
+                10+ ans d'expérience
+            </p>
+            
+            <p class="text-lg text-cr-gray mb-12 max-w-3xl mx-auto">
+                Club Rendement+, c'est une communauté d'investisseurs et d'experts qui vous accompagnent.
+            </p>
+            
+            <!-- Expert Profiles with Styled Descriptions -->
+            <div class="grid md:grid-cols-3 gap-8 md:gap-12 max-w-6xl mx-auto">
+                <!-- Expert 1: Oussema BenNOUR -->
+                <div class="text-center group flex flex-col">
+                    <!-- Profile Image Container -->
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-cr-red bg-cr-gray/20 group-hover:border-cr-red/80 transition-all duration-300">
+                        <img src="{% static 'img/oussema.jpg' %}" 
+                            alt="Oussema BenNOUR"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    
+                    <!-- Name and Title -->
+                    <div class="space-y-3 mb-8">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-cr-red transition-colors">Oussema BenNOUR</h3>
+                        <p class="text-cr-gray text-lg">Stratège immobilier & créateur de valeur</p>
+                    </div>
+                    
+                    <!-- Styled Description - FIXED HEIGHT -->
+                    <div class="relative flex-grow">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-cr-red/5 to-transparent rounded-xl blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative p-6 bg-cr-gray/10 rounded-xl border border-cr-gray/20 group-hover:border-cr-red/30 transition-all duration-300 h-full flex flex-col">
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-2 h-2 bg-cr-red rounded-full mr-2"></div>
+                                <div class="text-sm text-cr-gray/70">Spécialité</div>
+                            </div>
+                            <p class="text-cr-gray italic text-sm md:text-base flex-grow flex items-center justify-center">
+                                Analyse de marché & investissements rentables
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Expert 2: Yasmine Bouricha -->
+                <div class="text-center group flex flex-col">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-cr-red bg-cr-gray/20 group-hover:border-cr-red/80 transition-all duration-300">
+                        <img src="{% static 'img/yasmine.jpg' %}" 
+                            alt="Yasmine Bouricha"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    
+                    <div class="space-y-3 mb-8">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-cr-red transition-colors">Yasmine Bouricha</h3>
+                        <p class="text-cr-gray text-lg">Consultante immobilière & gestion d'actifs</p>
+                    </div>
+                    
+                    <!-- Styled Description - FIXED HEIGHT -->
+                    <div class="relative flex-grow">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-cr-red/5 to-transparent rounded-xl blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative p-6 bg-cr-gray/10 rounded-xl border border-cr-gray/20 group-hover:border-cr-red/30 transition-all duration-300 h-full flex flex-col">
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-2 h-2 bg-cr-red rounded-full mr-2"></div>
+                                <div class="text-sm text-cr-gray/70">Spécialité</div>
+                            </div>
+                            <p class="text-cr-gray italic text-sm md:text-base flex-grow flex items-center justify-center">
+                                Accompagnement sur mesure & valorisation patrimoniale
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Expert 3: Amr Aissa -->
+                <div class="text-center group flex flex-col">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-cr-red bg-cr-gray/20 group-hover:border-cr-red/80 transition-all duration-300">
+                        <img src="{% static 'img/amr.jpg' %}" 
+                            alt="Amr Aissa"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    
+                    <div class="space-y-3 mb-8">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-cr-red transition-colors">Amr Aissa</h3>
+                        <p class="text-cr-gray text-lg">Expert en immobilier haut de gamme</p>
+                    </div>
+                    
+                    <!-- Styled Description - FIXED HEIGHT -->
+                    <div class="relative flex-grow">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-cr-red/5 to-transparent rounded-xl blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative p-6 bg-cr-gray/10 rounded-xl border border-cr-gray/20 group-hover:border-cr-red/30 transition-all duration-300 h-full flex flex-col">
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-2 h-2 bg-cr-red rounded-full mr-2"></div>
+                                <div class="text-sm text-cr-gray/70">Spécialité</div>
+                            </div>
+                            <p class="text-cr-gray italic text-sm md:text-base flex-grow flex items-center justify-center">
+                                Transactions premium & optimisation patrimoniale
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Info -->
+            <div class="mt-16 pt-12 border-t border-cr-gray/30">
+                <p class="text-cr-gray text-lg max-w-2xl mx-auto mb-8">
+                    Nos experts vous accompagnent personnellement à chaque étape de votre projet d'investissement.
+                </p>
+                <a href="{% url 'communaute' %}" class="inline-flex items-center text-cr-red hover:text-red-400 text-lg font-semibold transition-all group">
+                    Rencontrer toute l'équipe
+                    <span class="ml-3 group-hover:translate-x-2 transition-transform">→</span>
+                </a>
             </div>
         </div>
     </section>
@@ -196,59 +610,6 @@
             </div>
         </div>
     </section>
-    <!-- Testimonials Section (Pages 9-10 PDF) -->
-<section id="temoignages" class="py-20 bg-cr-black">
-    <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">
-                <span class="text-cr-white">Ils ont </span>
-                <span class="text-cr-red">sauté le pas</span>
-            </h2>
-            <p class="text-xl text-cr-gray max-w-3xl mx-auto">
-                Découvrez les témoignages de nos investisseurs.
-            </p>
-        </div>
-        
-        <!-- Video Grid Placeholder -->
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-cr-dark rounded-xl overflow-hidden border border-cr-gray/30">
-                <div class="h-48 bg-gradient-to-r from-cr-red/20 to-cr-black flex items-center justify-center">
-                    <div class="text-4xl">🎬</div>
-                </div>
-                <div class="p-6">
-                    <p class="text-cr-gray italic mb-4">"Je pensais que ce n'était pas pour moi..."</p>
-                    <div class="font-semibold text-cr-white">Fayçal, 34 ans</div>
-                    <div class="text-sm text-cr-gray">Ingénieur, premier investissement</div>
-                </div>
-            </div>
-            <!-- Ajoute 2-3 autres témoignages -->
-        </div>
-    </div>
-</section>
-
-<!-- Community Section (Page 10 PDF) -->
-<section id="communaute" class="py-20 bg-cr-dark">
-    <div class="container mx-auto px-4 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">
-            <span class="text-cr-white">Une communauté </span>
-            <span class="text-cr-red">d'experts</span>
-        </h2>
-        <p class="text-xl text-cr-gray mb-12 max-w-3xl mx-auto">
-            Club Rendement+, c'est une communauté d'investisseurs et d'experts.
-        </p>
-        
-        <!-- Logos Placeholder -->
-        <div class="flex flex-wrap justify-center gap-12 opacity-70">
-            <div class="text-2xl font-bold text-cr-white border-2 border-cr-gray/30 px-8 py-4 rounded-lg">EXPERT 1</div>
-            <div class="text-2xl font-bold text-cr-white border-2 border-cr-gray/30 px-8 py-4 rounded-lg">EXPERT 2</div>
-            <div class="text-2xl font-bold text-cr-white border-2 border-cr-gray/30 px-8 py-4 rounded-lg">EXPERT 3</div>
-            <div class="text-2xl font-bold text-cr-white border-2 border-cr-gray/30 px-8 py-4 rounded-lg">EXPERT 4</div>
-        </div>
-    </div>
-</section>
-
-
-
 {% endblock %}
 
 {% block extra_js %}

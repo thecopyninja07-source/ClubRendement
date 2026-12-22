@@ -15,89 +15,8 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
+    <!-- Custom Styles -->
     <style>
-        /* ==================== CANAL+ GLOBAL STYLES ==================== */
-        :root {
-            --black: #000000;
-            --white: #FFFFFF;
-            --red: #E30613;
-            --dark-grey: #111111;
-            --grey: #333333;
-            --light-grey: #888888;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--black);
-            color: var(--white);
-            line-height: 1.6;
-            overflow-x: hidden;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .poppins {
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        /* ==================== LAYOUT ==================== */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Main content should grow to push footer down */
-        main {
-            flex: 1;
-        }
-        
-        /* ==================== UTILITIES ==================== */
-        .flex { display: flex; }
-        .grid { display: grid; }
-        .gap-2 { gap: 0.5rem; }
-        .gap-4 { gap: 1rem; }
-        .gap-6 { gap: 1.5rem; }
-        .gap-8 { gap: 2rem; }
-        
-        /* ==================== ANIMATIONS ==================== */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .fade-up {
-            animation: fadeUp 0.6s ease-out forwards;
-        }
-        
-        .slide-up {
-            animation: slideUp 0.8s ease-out forwards;
-        }
-        
         /* Custom animations for Canal+ design */
         .hover-underline {
             position: relative;
@@ -136,11 +55,14 @@
             animation: gradient-shift 3s ease infinite;
         }
         
-        /* ==================== HERO EDITORIAL ==================== */
+        /* ==================== JOURNAL-SPECIFIC STYLES ==================== */
+        /* Remove the custom container CSS */
+        
+        /* Hero Editorial - Keep the unique journal hero */
         .journal-hero-editorial {
             position: relative;
-            height: 80vh;
-            min-height: 500px;
+            min-height: 100vh;
+            min-height: 100svh;   /* mobile-safe */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -191,13 +113,19 @@
             font-size: 3.5rem;
             font-weight: 700;
             margin-bottom: 1.5rem;
+            color: #FFFFFF;
             opacity: 0;
             animation: fadeUp 0.8s ease-out 0.3s forwards;
         }
         
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
         .hero-subtitle {
             font-size: 1.5rem;
-            color: var(--white);
+            color: #FFFFFF;
             margin-bottom: 2.5rem;
             opacity: 0;
             animation: fadeUp 0.8s ease-out 0.6s forwards;
@@ -211,7 +139,7 @@
             animation: fadeUp 0.8s ease-out 0.9s forwards;
         }
         
-        /* ==================== BUTTONS ==================== */
+        /* Journal-specific buttons */
         .btn {
             padding: 14px 32px;
             border-radius: 6px;
@@ -224,47 +152,47 @@
         }
         
         .btn-white {
-            background-color: var(--white);
-            color: var(--black);
-            border: 2px solid var(--white);
+            background-color: #FFFFFF;
+            color: #000000;
+            border: 2px solid #FFFFFF;
         }
         
         .btn-white:hover {
             background-color: transparent;
-            color: var(--white);
+            color: #FFFFFF;
             transform: translateY(-2px);
         }
         
         .btn-red {
-            background-color: var(--red);
-            color: var(--white);
-            border: 2px solid var(--red);
+            background-color: #E30613;
+            color: #FFFFFF;
+            border: 2px solid #E30613;
         }
         
         .btn-red:hover {
-            background-color: var(--white);
-            color: var(--red);
+            background-color: #FFFFFF;
+            color: #E30613;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3);
         }
         
         .btn-outline {
             background-color: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
         }
         
         .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--black);
+            background-color: #FFFFFF;
+            color: #000000;
             transform: translateY(-2px);
         }
         
-        /* ==================== FILTERS ==================== */
+        /* Filters */
         .journal-filters {
             margin-bottom: 3rem;
             padding: 2rem 0;
-            border-bottom: 1px solid var(--grey);
+            border-bottom: 1px solid #333333;
         }
         
         .filter-pills {
@@ -276,10 +204,10 @@
         
         .pill {
             padding: 10px 24px;
-            border: 1px solid var(--white);
+            border: 1px solid #FFFFFF;
             border-radius: 50px;
             background-color: transparent;
-            color: var(--white);
+            color: #FFFFFF;
             font-size: 0.95rem;
             font-weight: 500;
             cursor: pointer;
@@ -290,8 +218,8 @@
         
         .pill:hover,
         .pill.active {
-            background-color: var(--white);
-            color: var(--black);
+            background-color: #FFFFFF;
+            color: #000000;
         }
         
         .pill:hover::after,
@@ -303,11 +231,11 @@
             transform: translateX(-50%);
             width: 80%;
             height: 3px;
-            background-color: var(--red);
+            background-color: #E30613;
             transition: all 0.3s ease-in-out;
         }
         
-        /* ==================== ARTICLE GRID ==================== */
+        /* Article Grid */
         .article-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -316,7 +244,7 @@
         }
         
         .article-card {
-            background-color: var(--dark-grey);
+            background-color: #111111;
             border-radius: 12px;
             overflow: hidden;
             transition: all 0.3s ease-in-out;
@@ -352,10 +280,11 @@
             font-weight: 600;
             margin-bottom: 1rem;
             line-height: 1.3;
+            color: #FFFFFF;
         }
         
         .article-title a {
-            color: var(--white);
+            color: #FFFFFF;
             text-decoration: none;
             position: relative;
         }
@@ -367,7 +296,7 @@
             left: 0;
             width: 0;
             height: 2px;
-            background-color: var(--red);
+            background-color: #E30613;
             transition: width 0.3s ease-in-out;
         }
         
@@ -376,14 +305,14 @@
         }
         
         .article-excerpt {
-            color: var(--light-grey);
+            color: #888888;
             margin-bottom: 1.5rem;
             font-size: 0.95rem;
             line-height: 1.6;
         }
         
         .article-read {
-            color: var(--red);
+            color: #E30613;
             font-weight: 600;
             text-decoration: none;
             font-size: 0.95rem;
@@ -391,10 +320,10 @@
         }
         
         .article-read:hover {
-            color: var(--white);
+            color: #FFFFFF;
         }
         
-        /* ==================== SECTION STYLES ==================== */
+        /* Section styles */
         .section-title {
             font-family: 'Poppins', sans-serif;
             font-size: 2.2rem;
@@ -403,6 +332,7 @@
             text-align: center;
             position: relative;
             padding-bottom: 1rem;
+            color: #FFFFFF;
         }
         
         .section-title::after {
@@ -413,20 +343,20 @@
             transform: translateX(-50%);
             width: 100px;
             height: 3px;
-            background-color: var(--red);
+            background-color: #E30613;
         }
         
         .section-subtitle {
             text-align: center;
-            color: var(--light-grey);
+            color: #888888;
             max-width: 600px;
             margin: 0 auto 3rem;
             font-size: 1.1rem;
         }
         
-        /* ==================== GUIDES SECTION ==================== */
+        /* Guides Section */
         .guides-section {
-            background-color: var(--dark-grey);
+            background-color: #111111;
             padding: 4rem 0;
             margin: 4rem 0;
         }
@@ -438,16 +368,16 @@
         }
         
         .guide-card {
-            background-color: var(--black);
+            background-color: #000000;
             padding: 2rem;
             border-radius: 10px;
             text-align: center;
             transition: all 0.3s ease-in-out;
-            border: 1px solid var(--grey);
+            border: 1px solid #333333;
         }
         
         .guide-card:hover {
-            border-color: var(--red);
+            border-color: #E30613;
             box-shadow: 0 8px 25px rgba(227, 6, 19, 0.1);
             transform: translateY(-5px);
         }
@@ -455,7 +385,7 @@
         .guide-icon {
             font-size: 2.5rem;
             margin-bottom: 1.5rem;
-            color: var(--red);
+            color: #E30613;
         }
         
         .guide-title {
@@ -463,16 +393,16 @@
             font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 1rem;
-            color: var(--white);
+            color: #FFFFFF;
         }
         
         .guide-description {
-            color: var(--light-grey);
+            color: #888888;
             font-size: 0.95rem;
             line-height: 1.5;
         }
         
-        /* ==================== CASE STUDIES ==================== */
+        /* Case Studies */
         .cases-section {
             padding: 4rem 0;
         }
@@ -484,8 +414,8 @@
         }
         
         .case-card {
-            background-color: var(--dark-grey);
-            border: 2px solid var(--grey);
+            background-color: #111111;
+            border: 2px solid #333333;
             border-radius: 10px;
             padding: 2rem;
             position: relative;
@@ -497,8 +427,8 @@
             position: absolute;
             top: 0;
             right: 0;
-            background-color: var(--red);
-            color: var(--white);
+            background-color: #E30613;
+            color: #FFFFFF;
             padding: 5px 15px;
             font-size: 0.8rem;
             font-weight: 600;
@@ -509,7 +439,7 @@
             font-family: 'Poppins', sans-serif;
             font-size: 1.8rem;
             font-weight: 700;
-            color: var(--red);
+            color: #E30613;
             margin-bottom: 0.5rem;
         }
         
@@ -517,55 +447,21 @@
             font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 1rem;
-            color: var(--white);
+            color: #FFFFFF;
         }
         
         .case-description {
-            color: var(--light-grey);
+            color: #888888;
             font-size: 0.95rem;
             line-height: 1.5;
         }
         
-        /* ==================== LEXICON SECTION ==================== */
-        .lexicon-section {
-            background-color: var(--black);
-            padding: 4rem 0;
-            margin: 4rem 0;
-        }
-        
-        .lexicon-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .term-card {
-            background-color: var(--dark-grey);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--red);
-        }
-        
-        .term-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--white);
-            margin-bottom: 0.5rem;
-        }
-        
-        .term-definition {
-            color: var(--light-grey);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-        
-        /* ==================== FINAL CTA ==================== */
+        /* Final CTA */
         .final-cta {
-            background-color: var(--black);
+            background-color: #000000;
             text-align: center;
             padding: 5rem 2rem;
-            border-top: 1px solid var(--grey);
+            border-top: 1px solid #333333;
         }
         
         .final-cta h2 {
@@ -573,18 +469,18 @@
             font-size: 2.5rem;
             font-weight: 700;
             margin-bottom: 1.5rem;
-            color: var(--white);
+            color: #FFFFFF;
         }
         
         .final-cta p {
-            color: var(--light-grey);
+            color: #888888;
             font-size: 1.2rem;
             max-width: 600px;
             margin: 0 auto 3rem;
             line-height: 1.6;
         }
         
-        /* ==================== PAGINATION ==================== */
+        /* Pagination */
         .pagination {
             display: flex;
             justify-content: center;
@@ -592,28 +488,28 @@
             gap: 1.5rem;
             margin-top: 3rem;
             padding: 2rem 0;
-            border-top: 1px solid var(--grey);
+            border-top: 1px solid #333333;
         }
         
         .pagination a {
-            color: var(--white);
+            color: #FFFFFF;
             text-decoration: none;
             padding: 10px 20px;
-            border: 1px solid var(--grey);
+            border: 1px solid #333333;
             border-radius: 6px;
             transition: all 0.3s ease-in-out;
         }
         
         .pagination a:hover {
-            border-color: var(--red);
-            color: var(--red);
+            border-color: #E30613;
+            color: #E30613;
         }
         
         .pagination span {
-            color: var(--light-grey);
+            color: #888888;
         }
         
-        /* ==================== RESPONSIVE ==================== */
+        /* Responsive */
         @media (max-width: 768px) {
             .hero-title {
                 font-size: 2.5rem;
@@ -655,39 +551,35 @@
             .hero-subtitle {
                 font-size: 1rem;
             }
-            
-            .container {
-                padding: 0 15px;
-            }
         }
     </style>
     
     {% block extra_css %}{% endblock %}
 </head>
 <body class="bg-black text-white font-sans min-h-screen flex flex-col">
-    <!-- Header -->
-    <header class="sticky top-0 z-50 bg-black/95 backdrop-blur-sm border-b border-gray-800">
+    <!-- Header - EXACTLY THE SAME AS base.html -->
+    <header class="sticky top-0 z-50 bg-black/95 backdrop-blur-sm border-b border-cr-gray/30">
         <nav class="container mx-auto px-4 py-4">
             <div class="flex justify-between items-center">
                 <!-- Logo -->
                 <a href="/" class="text-2xl font-bold tracking-tight">
-                    <span class="text-white">Club</span>
-                    <span class="text-red-600">Rendement+</span>
+                    <span class="text-cr-white">Club</span>
+                    <span class="text-cr-red">Rendement+</span>
                 </a>
                 
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="/" class="text-white hover:text-red-600 transition-all hover-underline">Accueil</a>
-                    <a href="/notre-approche/" class="text-white hover:text-red-600 transition-all hover-underline">Notre approche</a>
-                    <a href="/journal/" class="text-white hover:text-red-600 transition-all hover-underline">Journal</a>
-                    <a href="/communaute/" class="text-white hover:text-red-600 transition-all hover-underline">Communauté</a>
-                    <a href="/profil-investisseur/" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-all font-semibold">
+                    <a href="/" class="text-cr-white hover:text-cr-red transition-all hover-underline">Accueil</a>
+                    <a href="/notre-approche/" class="text-cr-white hover:text-cr-red transition-all hover-underline">Notre approche</a>
+                    <a href="/journal/" class="text-cr-white hover:text-cr-red transition-all hover-underline">Journal</a>
+                    <a href="/communaute/" class="text-cr-white hover:text-cr-red transition-all hover-underline">Communauté</a>
+                    <a href="/register" class="bg-cr-red text-cr-white px-6 py-2 rounded-lg hover:bg-red-700 transition-all font-semibold">
                         Rejoindre le Club
                     </a>
                 </div>
                 
                 <!-- Mobile Menu Button -->
-                <button id="mobileMenuButton" class="md:hidden text-white text-2xl">
+                <button id="mobileMenuButton" class="md:hidden text-cr-white text-2xl">
                     ☰
                 </button>
             </div>
@@ -695,11 +587,11 @@
             <!-- Mobile Menu -->
             <div id="mobileMenu" class="md:hidden hidden mt-4 pb-4">
                 <div class="flex flex-col space-y-4">
-                    <a href="/" class="text-white hover:text-red-600 py-2">Accueil</a>
-                    <a href="/notre-approche/" class="text-white hover:text-red-600 py-2">Notre approche</a>
-                    <a href="/journal/" class="text-white hover:text-red-600 py-2">Journal</a>
-                    <a href="/communaute/" class="text-white hover:text-red-600 py-2">Communauté</a>
-                    <a href="/profil-investisseur/" class="bg-red-600 text-white px-6 py-2 rounded-lg text-center mt-4">Rejoindre le Club</a>
+                    <a href="/" class="text-cr-white hover:text-cr-red py-2">Accueil</a>
+                    <a href="/notre-approche/" class="text-cr-white hover:text-cr-red py-2">Notre approche</a>
+                    <a href="/journal/" class="text-cr-white hover:text-cr-red py-2">Journal</a>
+                    <a href="/communaute/" class="text-cr-white hover:text-cr-red py-2">Communauté</a>
+                    <a href="/register" class="bg-cr-red text-cr-white px-6 py-2 rounded-lg text-center mt-4">Rejoindre le Club</a>
                 </div>
             </div>
         </nav>
@@ -707,44 +599,47 @@
 
     <!-- Main Content -->
     <main class="flex-grow">
+        {% block journal_hero %}{% endblock %}
+
         {% block content %}
-        <div class="container">
-            {% block journal_body %}{% endblock %}
-        </div>
+            <div class="container mx-auto px-4">
+                {% block journal_body %}{% endblock %}
+            </div>
         {% endblock %}
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-black border-t border-gray-800">
+    <!-- Footer - EXACTLY THE SAME AS base.html -->
+    <footer class="bg-cr-dark border-t border-cr-gray/30 mt-20">
         <div class="container mx-auto px-4 py-12">
             <div class="text-center">
                 <h3 class="text-2xl font-bold mb-4">
-                    <span class="text-white">Club</span>
-                    <span class="text-red-600">Rendement+</span>
+                    <span class="text-cr-white">Club</span>
+                    <span class="text-cr-red">Rendement+</span>
                 </h3>
-                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                <p class="text-cr-gray mb-6 max-w-2xl mx-auto">
                     Débloquez votre potentiel d'investisseur immobilier en Tunisie avec notre accompagnement expert.
                 </p>
                 
-                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400 mb-8">
-                    <a href="/mentions-legales/" class="hover:text-white transition-all">Mentions légales</a>
-                    <a href="/politique-confidentialite/" class="hover:text-white transition-all">Confidentialité</a>
-                    <a href="/contact/" class="hover:text-white transition-all">Contact</a>
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-cr-gray mb-8">
+                    <a href="/mentions-legales" class="hover:text-cr-white transition-all">Mentions légales</a>
+                    <a href="/confidentialite" class="hover:text-cr-white transition-all">Confidentialité</a>
+                    <a href="/contact" class="hover:text-cr-white transition-all">Contact</a>
                 </div>
                 
-                <p class="text-xs text-gray-500">
-                    © {% now "Y" %} Club Rendement+. Tous droits réservés.
+                <p class="text-xs text-cr-gray">
+                    © 2025 Club Rendement+. Tous droits réservés.
                 </p>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript -->
+    <!-- JavaScript - EXACTLY THE SAME AS base.html -->
     <script>
         // Mobile menu toggle
         document.getElementById('mobileMenuButton').addEventListener('click', function() {
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('hidden');
+            menu.classList.toggle('animate-fade-in');
         });
 
         // Close mobile menu when clicking a link
@@ -753,28 +648,9 @@
                 document.getElementById('mobileMenu').classList.add('hidden');
             });
         });
-
-        // Intersection Observer for scroll animations
+        
+        // Filter functionality
         document.addEventListener('DOMContentLoaded', function() {
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            
-            const observer = new IntersectionObserver(function(entries) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, observerOptions);
-            
-            // Observe all cards for scroll animations
-            document.querySelectorAll('.article-card, .guide-card, .case-card, .term-card').forEach(card => {
-                observer.observe(card);
-            });
-            
-            // Filter functionality
             const filterPills = document.querySelectorAll('.pill');
             filterPills.forEach(pill => {
                 pill.addEventListener('click', function() {

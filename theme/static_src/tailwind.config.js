@@ -21,7 +21,7 @@ module.exports = {
         'cr-white': '#FFFFFF',
         'cr-red': '#E30613',
         'cr-dark': '#111111',
-        'cr-gray': '#222222',
+        'cr-gray': '#494941',
       },
       fontFamily: {
         'sans': ['Inter', 'Poppins', 'sans-serif'],
