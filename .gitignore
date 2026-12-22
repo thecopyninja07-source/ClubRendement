@@ -9,6 +9,9 @@ env/
 .venv/
 ENV/
 
+# Environment
+.env
+
 # Django
 *.log
 local_settings.py
